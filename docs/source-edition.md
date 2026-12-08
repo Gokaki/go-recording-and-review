@@ -23,7 +23,7 @@ This repository is an English source edition derived from those Android inputs a
 - Add project, configuration and validation documents.
 - Keep the upstream hand-model README text and redirect its relative references to the pinned upstream tree. Example media are linked rather than copied.
 
-The selected-source hashes are recorded in `SOURCE_MANIFEST.json`. Full original absolute paths and intermediate versions remain outside the candidate repository in local review material.
+The selected-source hashes are recorded in `SOURCE_MANIFEST.json`. Original paths and intermediate versions remain in local review material.
 
 ## Source selection
 
@@ -31,5 +31,5 @@ The Android tree includes capture and cancellation, original-image storage, lega
 
 The desktop source includes the mobile HTTP gateway, history adapter, automatic corner and recognition routes, Moku adapters, hand detection wrappers, OpenCV Zoo Python adapters and recorded model configuration. Start it with the commands in [desktop setup](backend-setup.md). The local server provides the mobile API routes; older browser pages and bookmark modules remain in the original project.
 
-The camera PDF, historical CAD assembly, real questionnaire responses, local credentials, large model weights and private photographs stay outside this candidate. Current hardware status is described in [Hardware](hardware.md).
+Current camera parts and integration work are described in [Hardware](hardware.md). Team drawings, questionnaire responses and other private material remain in local project records; supply model weights separately.
 

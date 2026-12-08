@@ -34,7 +34,7 @@ Earlier storage work checked a 3,390-observation empty-board record. Its timing 
 - Install a deliberately signed test build on the target physical phone. Confirm WebView capabilities, permissions, local network routing and memory behaviour while recording.
 - Check JPEG freshness and stable-confirmation behaviour using the actual firmware. Repeated byte-identical responses may not satisfy distinct-fingerprint confirmation.
 - Record a real complete game with hands, captures, glare and temporary missed views; compare saved moves and pauses against an independent reference. Report exact conditions and errors.
-- Confirm rights for each proposed public asset and the combined source distribution before publication. Model files and team-supplied hardware drawings are not bundled here.
+- Review the component terms before distributing a combined application and model package.
 
 iPhone installation needs a separate iOS build and device trial.
 
