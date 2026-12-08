@@ -1,0 +1,23 @@
+{
+  "revision": "48b10fa505aeb51fbd127fc60a5c660040e823b7",
+  "retrieved_utc": "2026-11-12T15:50:27.185180+00:00",
+  "model_bytes": 8005355,
+  "models": [
+    {
+      "file": "palm_detection_mediapipe_2023feb.onnx",
+      "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/palm_detection_mediapipe/palm_detection_mediapipe_2023feb.onnx",
+      "bytes": 3905734,
+      "sha256": "78ff51c38496b7fc8b8ebdb6cc8c1abb02fa6c38427c6848254cdaba57fcce7c",
+      "licence": "Apache-2.0 per directory README/LICENSE"
+    },
+    {
+      "file": "handpose_estimation_mediapipe_2023feb.onnx",
+      "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/handpose_estimation_mediapipe/handpose_estimation_mediapipe_2023feb.onnx",
+      "bytes": 4099621,
+      "sha256": "db0898ae717b76b075d9bf563af315b29562e11f8df5027a1ef07b02bef6d81c",
+      "licence": "Apache-2.0 per directory README/LICENSE"
+    }
+  ],
+  "upstream_adapters_unchanged": true,
+  "our_wrapper_licence": "MIT; imports attributed Apache-2.0 adapters"
+}
