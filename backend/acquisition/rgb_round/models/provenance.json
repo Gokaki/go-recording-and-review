@@ -1,0 +1,39 @@
+{
+  "fetched_utc": "2026-11-12T13:45:00.041611+00:00",
+  "model_revision": "0449e6af8c67c24c0709752970dc2d4205314a43",
+  "model_url": "https://huggingface.co/kaya-go/moku-v4/resolve/0449e6af8c67c24c0709752970dc2d4205314a43/model.onnx",
+  "model_path": "~/.cache/go-acquisition/moku-v4/model.onnx",
+  "model_bytes": 82575979,
+  "model_sha256": "1cb25057bbc433f4db6838ce28a4dfa9c1ffb2d9b7e0d078aa437eb9ae79dc94",
+  "model_license": "AGPL-3.0",
+  "adapter_license": "MIT, original implementation, upstream source not vendored",
+  "upstream_moku_commit": "562fa371e7a4fafa86c1873daee4d7b3af4fd4d8",
+  "inspected_kaya_commit": "9b369fe7290465dba4a0cb0c5283770233804d07",
+  "files": [
+    {
+      "path": "moku_model_card.md",
+      "url": "https://huggingface.co/kaya-go/moku-v4/raw/0449e6af8c67c24c0709752970dc2d4205314a43/README.md",
+      "sha256": "de8afd80d54a91db14ced59875c428c747ccdc5c18d2bc88e79000c597261686",
+      "bytes": 1834
+    },
+    {
+      "path": "preprocessor_config.json",
+      "url": "https://huggingface.co/kaya-go/moku-v4/raw/0449e6af8c67c24c0709752970dc2d4205314a43/preprocessor_config.json",
+      "sha256": "ad23fcbc83d9a6d60dc1982d1db56ec128da9621b8344cee8ef948f95ad7d551",
+      "bytes": 424
+    },
+    {
+      "path": "AGPL-3.0.txt",
+      "url": "https://raw.githubusercontent.com/kaya-go/moku/562fa371e7a4fafa86c1873daee4d7b3af4fd4d8/LICENSE",
+      "sha256": "382b30e881502027c0471b124a2a50eef71008b36aee85cab30dc01931712666",
+      "bytes": 33860
+    },
+    {
+      "path": "upstream_dataset.md",
+      "url": "https://raw.githubusercontent.com/kaya-go/moku/562fa371e7a4fafa86c1873daee4d7b3af4fd4d8/docs/dataset.md",
+      "sha256": "22b1c48ec1061f2926cc683dc51942c2ac72391d5d1c080ab971de59d9df987d",
+      "bytes": 12218
+    }
+  ],
+  "data_overlap_status": "Not established unseen. Upstream training includes Roboflow photos with source-level rights/overlap unresolved and generated photos. Dataset v4 documented private; anonymous API401. Existing Commons photographs could overlap."
+}
