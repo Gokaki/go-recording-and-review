@@ -20,16 +20,16 @@ This repository is an English source edition derived from those Android inputs a
 - Restrict the copied local server to its current analyse, recognise and corner routes. Its obsolete bookmark routes are disabled; use the retained trained configuration as its default configuration path.
 - Give the Android build script a new output directory and independent debug key per invocation, unless an existing test keystore is explicitly supplied.
 - Adapt the insight tests' text expectations to English. Keep the remaining selected tests and retained controlled-game engine receipt unchanged.
-- Add project, configuration and validation documents. No fabricated commit history or new model-training claim is included.
+- Add project, configuration and validation documents.
 - Keep the upstream hand-model README text and redirect its relative references to the pinned upstream tree. Example media are linked rather than copied.
 
 The selected-source hashes are recorded in `SOURCE_MANIFEST.json`. Full original absolute paths and intermediate versions remain outside the candidate repository in local review material.
 
 ## Source selection
 
-The Android tree includes native capture and cancellation, original-image storage, legacy and incremental storage support, preference handling, and the authoritative Java SQLite/archive/restore implementations used by its build. It is a functional source package, not a screenshot-only portfolio page.
+The Android tree includes capture and cancellation, original-image storage, legacy and incremental storage support, preferences, and the Java SQLite, archive and restore implementations used by the build.
 
-The desktop selection includes the mobile HTTP gateway, history adapter, automatic corner/recognition routes, Moku adapters, hand detection wrappers, OpenCV Zoo Python adapters, fixed configuration and provenance. Old browser pages and bookmark-only lazy-route modules are omitted. The mobile workflow does not call those routes; do not use the copied local server as a general legacy web application.
+The desktop source includes the mobile HTTP gateway, history adapter, automatic corner and recognition routes, Moku adapters, hand detection wrappers, OpenCV Zoo Python adapters and recorded model configuration. Start it with the commands in [desktop setup](backend-setup.md). The local server provides the mobile API routes; older browser pages and bookmark modules remain in the original project.
 
 The camera PDF, historical CAD assembly, real questionnaire responses, local credentials, large model weights and private photographs stay outside this candidate. Current hardware status is described in [Hardware](hardware.md).
 

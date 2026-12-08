@@ -12,8 +12,6 @@ When survey collection was difficult, the lead proposed making one prototype for
 | AI-assisted implementation and review | Produced substantial application, adapter, storage, test and earlier CAD work under the lead's requirements; separate checks compared source, runtime replies, saved data and screenshots. |
 | Upstream authors | Developed KataGo, Moku/Kaya, OpenCV Zoo and the runtime libraries; their code, models and licences retain their own authorship. |
 
-The material demonstrates requirement decisions, engineering coordination, testing and feedback-driven changes. It does not support a claim that the student manually wrote every implementation, designed the current camera electronics or trained the upstream models.
-
 ## Decisions available for technical discussion
 
 - Why the first interface was reduced to a single recording and review screen after direct user feedback.

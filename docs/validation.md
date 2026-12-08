@@ -8,19 +8,25 @@ The source edition was checked on the preparation Mac with Node.js v24.22.3, Pyt
 | --- | --- |
 | JavaScript module syntax | The selected minimal-screen module closure parsed successfully. |
 | Rules, recorder, analysis queue, theme and insight tests | 33 Node tests passed. They use constructed states, preference mocks and retained engine replies. |
-| Retained history reply validation | Existing controlled-game b18 receipts were accepted; altered input, model, perspective and final statistics were rejected. No new engine inference was performed by this test. |
+| Retained history reply validation | Existing controlled-game b18 replies were accepted; altered input, model, perspective and final statistics were rejected. |
 | Gateway protocol tests | 18 Python tests passed, using real loopback HTTP and a controlled Python engine process. They cover validation, cancellation, incomplete bodies, route/authentication checks and browser request projection. |
 | Android compilation and signing | Resource compilation, Java compilation, DEX generation, alignment and signature verification passed for an isolated debug build. This source-edition APK was not installed. |
 
 `VALIDATION.json` records the final commands, versions, exit status and build identity. Generated logs and APKs are local build output and are excluded from the candidate's selected-source manifest.
 
+## Usage checks on 8 December 2026
+
+The combined Python suite passed 64 tests. It checks offline prerequisite discovery, generated JPEGs, build startup, request validation, search-thread forwarding, cancellation and setup advice. The fixtures use package stubs, loopback HTTP and a controlled Python child process. The run used Python 3.15 with Pillow; the backend's recorded Python environment remains as described in [desktop setup](backend-setup.md).
+
+The 33 JavaScript tests and retained-reply validation passed again, and the standalone recording example passed its 7 tests. Android source and assets remained unchanged during these usage improvements. Build checks exercised help, missing tools and output preservation; the earlier compilation result above belongs to the previous source check.
+
 ## Existing application evidence
 
-The original prototype was run on an Android API 35 ARM64 emulator. A controlled JPEG source passed through actual HTTP capture, automatic corners, Moku recognition, native SQLite, the app's analysis queue and real desktop KataGo b18. Saved four-move and capture-sequence games supplied per-turn results. Tests covered replay, stale replies, bounded analysis retry, interruption recovery and theme persistence. These were generated or controlled image sequences, with source identities retained locally; they are not a field accuracy study on human games.
+The original prototype was run on an Android API 35 ARM64 emulator. Controlled JPEG sequences passed through HTTP capture, automatic corners, Moku recognition, native SQLite, the app's analysis queue and real desktop KataGo b18. Saved four-move and capture-sequence games supplied per-turn results. Tests covered replay, stale replies, bounded analysis retry, interruption recovery and theme persistence. Source-image identities were retained with those checks.
 
-The representative screenshot shows four played moves. The numbered stones in a displayed continuation are KataGo's proposed variation, not additional played moves. The original theme build was checked with actual Android screenshots, preserved saved data and a force-stop/reopen cycle.
+The screenshot shows four played moves and a numbered KataGo continuation. The original theme build was checked with Android screenshots, saved-data comparisons and a force-stop/reopen cycle.
 
-Earlier storage work included a 3,390-observation empty-board record and complete data checks. Its timing log contains host-time gaps, so it is not described as uninterrupted 90-minute camera operation. The current small tests do not repeat that run.
+Earlier storage work checked a 3,390-observation empty-board record. Its timing log contains host-time gaps; continuous camera operation still needs a timed hardware trial.
 
 ## Next physical checks
 
@@ -30,5 +36,5 @@ Earlier storage work included a 3,390-observation empty-board record and complet
 - Record a real complete game with hands, captures, glare and temporary missed views; compare saved moves and pauses against an independent reference. Report exact conditions and errors.
 - Confirm rights for each proposed public asset and the combined source distribution before publication. Model files and team-supplied hardware drawings are not bundled here.
 
-The Android emulator and desktop checks do not establish an assembled-camera or iPhone test.
+iPhone installation needs a separate iOS build and device trial.
 

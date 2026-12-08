@@ -1,6 +1,6 @@
 # Build the Android source edition
 
-The build uses Android SDK command-line tools, Java and Python. It does not require Gradle or an Android Studio project import. The SDK and JDK must already be installed; this script performs no downloads.
+Install the Android SDK command-line tools and a JDK before building. The Python script compiles, signs and checks the APK with those installed tools.
 
 Required tools:
 
@@ -18,11 +18,13 @@ export GO_JAVA_BIN=/path/to/jdk/bin
 python3 tools/build_android.py
 ```
 
+Use `python3 tools/build_android.py --help` to inspect the required environment variables. Missing tools are reported before a build directory is created.
+
 The script creates a new time-stamped directory under `build/`, compiles resources and Java, creates DEX, aligns the APK, signs it and verifies the signature. It records command output and the APK SHA-256 in that directory's `review/`. A different unused output directory can be selected with `GO_ANDROID_OUTPUT`.
 
-Each default build creates an isolated debug key. This makes a local build self-contained and leaves the existing team's signing identity untouched. It also means that builds with different keys cannot update the existing app while preserving its installation. For repeated updates of a dedicated test installation, explicitly set `GO_ANDROID_KEYSTORE` to the same existing debug keystore. Keep signing keys outside version control. The prototype package name is `org.gorecord.prototype`.
+Each default build creates its own debug key. For repeated updates of a dedicated test installation, set `GO_ANDROID_KEYSTORE` to the same existing debug keystore. Android requires matching signatures for an update; a differently signed APK needs a separate test installation. Keep signing keys outside version control. The package name is `org.gorecord.prototype`.
 
-The manifest uses minimum API 26 and target API 35. The WebView must support the actual JavaScript and module-Worker APIs used by the source. Installation eligibility alone does not establish recognition compatibility on every Android 8 device.
+The manifest uses minimum API 26 and target API 35. Check that the target phone's WebView supports the JavaScript and module-Worker APIs used by the app, then run the recording trial on that device.
 
-The English source edition was compiled and signature-verified on the preparation Mac. It has not been installed or run as a new English-only APK. The demonstrated app and its checked source identity are described in [Validation](validation.md). iPhone installation requires a separate iOS build; this repository packages the Android source.
+The English source edition was compiled and signature-verified on the preparation Mac. Installing it on a test device is the next build check. [Validation](validation.md) describes the earlier demonstrated app. An iPhone version requires a separate iOS build.
 

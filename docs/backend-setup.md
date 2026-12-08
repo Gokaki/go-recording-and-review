@@ -1,15 +1,15 @@
 # Desktop backend setup
 
-The source uses `tools/phone_gateway.py` and `backend/acquisition/`. The history gateway's acquisition path is adapted to this repository. The demonstrated APK used the original project layout; see [Source edition](source-edition.md).
-
-The phone stores photographs and game history locally. Board recognition and KataGo analysis run on a desktop computer. The desktop requires Python 3.11–3.13, NumPy, Pillow, OpenCV and ONNX Runtime. Use a virtual environment and the recorded `requirements-backend.txt`. The dependency versions were recorded for an earlier Python 3.12 environment; installation on other systems needs verification.
+The phone stores photographs and game history. A separate computer recognises the board and runs KataGo. Use Python 3.11–3.13 in a virtual environment; the recorded dependency set was originally used with Python 3.12.
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-backend.txt
 ```
 
-Provide the pretrained weights separately. They are excluded from the source package.
+## Supply the models
+
+Place these pretrained files at the locations used by the backend:
 
 | Model | Required location | SHA-256 |
 |---|---|---|
@@ -18,11 +18,27 @@ Provide the pretrained weights separately. They are excluded from the source pac
 | Hand pose | `backend/acquisition/rgb_round/models/hand_detection/handpose_estimation_mediapipe_2023feb.onnx` | `db0898ae717b76b075d9bf563af315b29562e11f8df5027a1ef07b02bef6d81c` |
 | KataGo b18 | `~/.cache/go-acquisition/katago13-official-model/kata1-b18c384nbt-s9996604416-d4316597426.bin.gz` | `9d7a6afed8ff5b74894727e156f04f0cd36060a24824892008fbb6e0cba51f1d` |
 
-The Moku provenance file records the pinned Hugging Face URL. The hand-detection provenance file records the pinned OpenCV Zoo URLs and Apache-2.0 attribution. The current phone recognition request enables hand detection, so both hand models and their Python adapters are required. The KataGo network is available from its [official network file](https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-b18c384nbt-s9996604416-d4316597426.bin.gz).
 
-Moku weights are identified as AGPL-3.0. The local adapter has a separate MIT notice. KataGo code and its official neural network have separate licenses. Retain the upstream license files and review their requirements before redistribution. A repository-wide license has to account for each component.
+The [Moku provenance file](../backend/acquisition/rgb_round/models/provenance.json) records its pinned source. The [hand-model provenance](../backend/acquisition/rgb_round/models/hand_detection/provenance.json) records the OpenCV Zoo sources. Both hand models and their Python adapters are required by the phone's recognition requests. Obtain the b18 network from its [official file](https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-b18c384nbt-s9996604416-d4316597426.bin.gz).
 
-Install a KataGo executable built for the desktop's OS and architecture. The commands below use the original cache convention; replace the executable path when needed. Run each service in a separate terminal, from the repository root:
+Preserve the component notices when redistributing models or code. Moku weights, local adapters, OpenCV Zoo models and KataGo have separate terms; see [third-party components](../THIRD_PARTY.md).
+
+## Inspect the desktop prerequisites
+
+Run the checker with the Python interpreter that will start the services:
+
+```sh
+.venv/bin/python -B tools/check_setup.py
+```
+
+It reports installed package metadata, module files, adapters, model files and the history executable. Add `--verify-hashes` to compare local model identities, or `--json` for script-readable output. Pass the same custom `--history-binary` and `--history-model` values to the checker and gateway. Recognition weights use the locations listed above.
+
+The inspection runs offline and leaves the environment unchanged. After fixing missing prerequisites, start the services to check native libraries, model loading and the selected provider. Use an interpreter supported by the recorded dependencies.
+
+
+## Start the services
+
+Install a KataGo executable for the computer's OS, architecture and inference backend. Run each command below in a separate terminal from the repository root. Replace the executable path if your installation differs.
 
 ```sh
 .venv/bin/python -B backend/acquisition/integration_round/local_server.py \
@@ -36,21 +52,42 @@ Install a KataGo executable built for the desktop's OS and architecture. The com
 .venv/bin/python -B tools/phone_gateway.py \
   --host 0.0.0.0 --port 8766 --backend http://127.0.0.1:8765 \
   --history-binary "$HOME/.cache/go-acquisition/katago-v1.18.2/katago" \
-  --history-model "$HOME/.cache/go-acquisition/katago13-official-model/kata1-b18c384nbt-s9996604416-d4316597426.bin.gz"
+  --history-model "$HOME/.cache/go-acquisition/katago13-official-model/kata1-b18c384nbt-s9996604416-d4316597426.bin.gz" \
+  --history-search-threads 1
 ```
 
-The gateway prints a newly generated access token when no token file is supplied. Enter it only in the local app. Keep tokens out of source control, screenshots and shared logs. Use the computer's LAN address with port 8766 on a physical phone; `127.0.0.1` on the phone refers to the phone itself. The services use local HTTP, not a public deployment. Keep the recognition backend on loopback.
+Use the explicit trained-model arguments above: the recognition server's unmodified model default names an input-test network. That server opens its KataGo session at startup; the history gateway opens another on its first valid analysis request.
 
-The recognition server starts a KataGo session during startup. The phone history gateway lazily starts another session on the first valid analysis request. The supplied trained configuration reports values from BLACK's perspective with a maximum of 32 visits. The server's unmodified default network is a test model, so use the explicit trained-network arguments above.
+With no token file, the gateway prints a newly generated token. With `--token-file PATH`, it reads an existing token or writes the generated token there, then reports the file location. Enter the token in the app's Connection password field and keep it private.
 
-For an offline, model-free example, use `examples/recording-logic/`. Existing source tests also include pure rule and chart tests. HTTP gateway tests use controlled local servers and a fake Python engine; they exercise protocol behaviour without loading KataGo weights. Tests that read retained engine receipts need those fixture files. They do not establish a new real-engine or device run.
+## Connect the phone
 
-Run the included model-free HTTP checks with Node.js on `PATH`:
+Enter a complete-JPEG camera URL, the computer gateway's base URL and its token in the app. A physical phone uses the computer's LAN address with port 8766. Android Emulator normally uses `http://10.0.2.2:8766`. `127.0.0.1` on a phone refers to the phone itself. Keep these HTTP services on a trusted local network and the recognition service on loopback.
+
+The gateway's `/health` response checks that the gateway process is reachable. Then confirm recognition and history analysis through a controlled app trial. The recognition weights load on demand, so the first image request may include model-loading time. Check a saved JPEG with [input checks](input-checks.md), and use [troubleshooting](troubleshooting.md) for missing prerequisites or interrupted recording.
+
+## Run protocol checks
+
+With Node.js on `PATH`:
 
 ```sh
 python3 -B -m unittest discover -s tests -p 'test_*gateway.py' -v
 ```
 
-For Android Emulator, `http://10.0.2.2:8766` reaches the host gateway when that host mapping is available. A physical phone uses the computer's actual LAN address. In the app's connection settings, enter the single-JPEG camera URL, gateway base URL and gateway access token. The expected camera response is a JPEG, not a web control page or continuous MJPEG stream. The health response at `http://127.0.0.1:8766/health` checks the gateway process; it does not verify that models have loaded or that the camera is reachable.
+These tests use loopback HTTP, constructed inputs and a controlled Python engine. The [recording example](../examples/recording-logic/README.md) also runs with the included files and Node.js. [Validation](validation.md) records the tested source and earlier application demonstration.
 
-Do not copy old `.deps` directories, private photographs, local credentials or full research outputs. Gateway imports and CLI help were checked in this source edition. Its model-free HTTP tests passed with a controlled backend and fake engine. These commands have not been used to run a new recognition or real-engine session from this edition.
+## Choose computer resources
+
+| Process | Setting | Effect |
+| --- | --- | --- |
+| Recognition server | `--rgb-backend cpu` | Select CPU Moku recognition, the default. |
+| Recognition server | `--rgb-threads 1`, `2`, `4` or `8` | Set ONNX intra-operation CPU threads; default 2. |
+| Recognition server | `--rgb-backend coreml` or `cuda` | Request that ONNX provider. Supply a matching runtime and check the providers returned by the actual session. |
+| Phone gateway | `--history-search-threads N` | Set search workers for its single KataGo position; default 1. |
+| KataGo executable | Binary for the target OS and CPU/GPU | Choose the engine's inference backend through the executable and its configuration. |
+
+Keep the defaults for the first trial. The history-search option accepts 1–4 workers while preserving 32 visits, one position at a time, BLACK values and the 30-second timeout. Raise the worker count only after checking responsiveness on the target computer. Extra workers can compete for CPU and change search results. Saved feedback remains associated with its original search.
+
+Moku's ONNX provider and KataGo's inference backend are independent. ONNX may use CPU for nodes unsupported by the selected accelerator. The recognition server and the gateway each open a KataGo session, so budget for both processes plus the recognition and hand models. Thread options control specific work inside those processes, rather than the computer's total CPU or memory use.
+
+References: [KataGo analysis configuration](https://github.com/lightvector/KataGo/blob/v1.18.2/cpp/configs/analysis_example.cfg), [ONNX execution providers](https://onnxruntime.ai/docs/execution-providers/), and [ONNX thread management](https://onnxruntime.ai/docs/performance/tune-performance/threading.html).

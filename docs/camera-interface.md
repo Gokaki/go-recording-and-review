@@ -1,6 +1,6 @@
 # Questions for the first camera-to-app integration
 
-The implemented software receives a complete JPEG, saves the original privately, and submits it to the local recognition service. The December hardware plan does not yet specify this HTTP contract. Confirm the following against the actual firmware before using the camera as a live source.
+The app saves each complete JPEG privately and submits it to the computer for recognition. Confirm the interface below with the camera hardware member, then test it against the assembled camera's firmware.
 
 | Item | Current evidence | Confirmation or physical check |
 |---|---|---|
@@ -15,4 +15,4 @@ The implemented software receives a complete JPEG, saves the original privately,
 | Disconnection | No camera-side recovery or image cache is specified. | Interrupt and restore the connection during a controlled trial; record which images were actually saved and whether the game must pause for review. Do not assume an SD-card cache exists. |
 | Mount and loaded operation | Assembly size and height are estimates; older CAD has a different electronics envelope. | Measure received parts, connectors and cable exits before deciding enclosure fit. Check tilt, vibration, power stability, temperature and wireless operation with the enclosure closed. |
 
-Record the firmware version, assembly revision, actual endpoint, test conditions and retained original-image hashes when these checks are performed. This checklist is preparation; no camera hardware trial was performed for this repository review.
+Record the firmware version, assembly revision, actual endpoint, test conditions and original-image hashes during the trial. Use [the photo checker](input-checks.md) for file decoding and size checks before testing recognition.

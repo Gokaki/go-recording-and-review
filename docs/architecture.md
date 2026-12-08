@@ -43,9 +43,9 @@ An original is saved before its recognition result is applied. Game UUID, photo 
 
 The native SQLite transaction checks the expected revision. Observations are stored as individual rows and read in bounded pages; the core record has an empty observation array. Analyses identify the game, revision, move prefix, query, engine model and value perspective. A late reply cannot replace feedback for another game or history. Reopening an interrupted recording preserves the record and presents a paused state.
 
-Distinct image fingerprints are part of stable-position confirmation. A real camera that repeatedly serves identical JPEG bytes needs explicit integration testing. An unchanged board alone cannot reveal a pass.
+Confirming a new move requires distinct image fingerprints. Check the actual camera's frame freshness during integration. An unchanged board alone cannot reveal a pass.
 
 ## Interface scope
 
-The current screen provides Start/End, replay, per-position feedback, suggested moves and variations, a win-rate trend and colour themes. Storage and archive APIs also exist in the source, but their presence does not add backup/export buttons to the current single-screen interface. This English source edition retains the original protocols and English UI; its packaging differences are listed in [Source edition](source-edition.md).
+The current screen provides Start/End, replay, per-position feedback, suggested moves and variations, a win-rate trend and colour themes. Archive and restore operations are available through the native APIs. The screen's controls are recording and review controls; access to saved-game export would need a separate interface. See [Source edition](source-edition.md) for the English packaging changes.
 
