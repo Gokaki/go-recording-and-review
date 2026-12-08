@@ -13,18 +13,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 7233,
-      "sha256": "a398218a2b0f04a7ce6888686fc4ecca98afa813622c0157df56041ee3aa84f5"
+      "bytes": 4976,
+      "sha256": "4af449c91f67322b3351d2ea5988ebe0e53dbb5976ae53214b57661ac2aa05f0"
     },
     {
       "path": "THIRD_PARTY.md",
-      "bytes": 2463,
-      "sha256": "9f450479ed745c33da74225723e99e09e5704af57e9c1bdc7bd05d65e872fca0"
+      "bytes": 2237,
+      "sha256": "acb2147cd5bd44fbee32214b23b46d03e2e32606cc213db90f209ce22cec1657"
     },
     {
       "path": "VALIDATION.json",
-      "bytes": 5417,
-      "sha256": "d883f0332d5528f77bd464b12221b1226250fb6d41134ed0cc6e3d88290cf501"
+      "bytes": 6227,
+      "sha256": "e4ae3fb4306fdca06fda50d4a4af13b9a1c1db3baed6a003019cc4ae9b6cd0e8"
     },
     {
       "path": "app/src/main/AndroidManifest.xml",
@@ -231,8 +231,8 @@
     },
     {
       "path": "backend/acquisition/integration_round/local_server.py",
-      "bytes": 12860,
-      "sha256": "fb2fc542075c74757a68ab890f5520f0135e829d19d1ddef543920e3862b8802",
+      "bytes": 12958,
+      "sha256": "51e3e14d881f061a91308e83fbb4492245d07f5e751e8ba40464fb03231a919a",
       "original_source_sha256": "aa7b3b554a6ae1e2776f20b12536679052b85472f98f89851fd30dd8453c2a20",
       "modified_from_original": true
     },
@@ -245,10 +245,10 @@
     },
     {
       "path": "backend/acquisition/interface/katago_input.py",
-      "bytes": 11097,
-      "sha256": "e80f71f4af7abdcc0f2fc0fdb2632fd9561d91b98b04071cf8a2639d52d7ed63",
+      "bytes": 11096,
+      "sha256": "b4dc10e623e56db2de20e809189fe64fa6b9ebadbcffd855ef5e281723eae068",
       "original_source_sha256": "e80f71f4af7abdcc0f2fc0fdb2632fd9561d91b98b04071cf8a2639d52d7ed63",
-      "modified_from_original": false
+      "modified_from_original": true
     },
     {
       "path": "backend/acquisition/rgb_round/accelerator/runtime_options.py",
@@ -287,10 +287,10 @@
     },
     {
       "path": "backend/acquisition/rgb_round/code/moku_recognizer.py",
-      "bytes": 11739,
-      "sha256": "6595554d500e431fbee46d39beac358e5956d079812e175f5f474ea364c66e73",
+      "bytes": 11738,
+      "sha256": "2c6b3dfc3e6c6d91280a97663e6450aad977d22db9dba151ffadfeb0ebe93797",
       "original_source_sha256": "6595554d500e431fbee46d39beac358e5956d079812e175f5f474ea364c66e73",
-      "modified_from_original": false
+      "modified_from_original": true
     },
     {
       "path": "backend/acquisition/rgb_round/code/moku_variants.py",
@@ -301,10 +301,10 @@
     },
     {
       "path": "backend/acquisition/rgb_round/code/runtime_dependencies.py",
-      "bytes": 1086,
-      "sha256": "c3f3926a34bca2e8457bea2c8ca103ddd10782ae7784e955f1140b8c8a6895f6",
+      "bytes": 1078,
+      "sha256": "7d5b91ecf38f737d512a6dabf8b68b0f4f6d920bdb9f6ef71b9402b93fd25b0e",
       "original_source_sha256": "c3f3926a34bca2e8457bea2c8ca103ddd10782ae7784e955f1140b8c8a6895f6",
-      "modified_from_original": false
+      "modified_from_original": true
     },
     {
       "path": "backend/acquisition/rgb_round/code/weak_evidence_export.py",
@@ -336,8 +336,8 @@
     },
     {
       "path": "backend/acquisition/rgb_round/models/hand_detection/handpose_estimation_mediapipe_README.md",
-      "bytes": 1770,
-      "sha256": "f1bc7b239dd1ec571f40a23740b1a8d5a2a4c3840afedc9cce0c6e41034d3b4a",
+      "bytes": 1949,
+      "sha256": "c3a3ffb3bec33b6200b572175b91ab8090664f518332e077ae37ae183a790c63",
       "original_source_sha256": "1677da308d16a155ddbff720ad612abb38117e298a532f8b63b2935b31106e6a",
       "modified_from_original": true
     },
@@ -357,8 +357,8 @@
     },
     {
       "path": "backend/acquisition/rgb_round/models/hand_detection/palm_detection_mediapipe_README.md",
-      "bytes": 2124,
-      "sha256": "87e71a605116d811adbacda65c2f30754ac4473cd8013f80bc9bacf0925c59ba",
+      "bytes": 2298,
+      "sha256": "0ec8a029bcc1383db4398de084857a95d588c699b6fc6de1d7a65165ce4f148b",
       "original_source_sha256": "b65e38ecbb12a2869772d38b30442097ad5494f798c9963169dd185b009d51e2",
       "modified_from_original": true
     },
@@ -399,8 +399,8 @@
     },
     {
       "path": "docs/architecture.md",
-      "bytes": 4009,
-      "sha256": "deab8c1def8d2a26eab24ec3a482462e0bd6d420d257f13282e7e4dbfc82b7cf"
+      "bytes": 3933,
+      "sha256": "425c629c9b928af2cd17ac85f0067d54f8314f1ab3287d2fdee450ad88c1b7b8"
     },
     {
       "path": "docs/assets/app-preview.png",
@@ -409,43 +409,53 @@
     },
     {
       "path": "docs/backend-setup.md",
-      "bytes": 5444,
-      "sha256": "492a7be49f8e42486b005b740e015f31b9e85fbdc64d468f2519787115202ce3"
+      "bytes": 7098,
+      "sha256": "ce3bbc8ebc844cbf3ba8c5442b1487198c370dd1c9cfb850e68284301894bd41"
     },
     {
       "path": "docs/build-android.md",
-      "bytes": 2189,
-      "sha256": "0234712bd1d0dbfc8103ba29c53ce9b9959662a58dbf8f163353c2e93facc303"
+      "bytes": 2039,
+      "sha256": "65121c6004a4d9501374cf683beec59ea8d9d13554d3b66859e3b8d70804cc85"
     },
     {
       "path": "docs/camera-interface.md",
-      "bytes": 3343,
-      "sha256": "4397a9dd023a797dc0ff5cbbaf65f7a67026ea8375f3bb9dbba0c356cec54ef4"
+      "bytes": 3240,
+      "sha256": "cc9e8d3b407dfb4a6d85c5e0419300cc853bc2d8c6357587564b46a8c705b51c"
     },
     {
       "path": "docs/contributions.md",
-      "bytes": 2599,
-      "sha256": "9f06b72b86d9ce295c7307e7aa668d20a028b7878459dc1e552dc3fa935546e5"
+      "bytes": 2332,
+      "sha256": "cf1a795502c04b7afe3a9a07598864f6227c26d666491b0c08802cccc188d445"
     },
     {
       "path": "docs/hardware.md",
-      "bytes": 3281,
-      "sha256": "25546d84a688984c1ea6dbdce7e2df973ddd19562a0fb87f2bac42d2f04890b8"
+      "bytes": 2824,
+      "sha256": "bbfa5593b77d5703b88c4ada0963883d195487903db74d45daa2dd864b4fdf31"
+    },
+    {
+      "path": "docs/input-checks.md",
+      "bytes": 1806,
+      "sha256": "6fb4cef8c86f08fd4dc637a52c165f229d6b6270bf671d6fb6a1205494e04577"
     },
     {
       "path": "docs/source-edition.md",
-      "bytes": 3477,
-      "sha256": "107c3fe47c8f54bfdfe012d5b37f9450af05ee631cb09c1560fecfabde8187d9"
+      "bytes": 3307,
+      "sha256": "e362b57793259f71d318c64a542e5e0a6d44aa9e1145b65b2dcc1f6339fdc3d8"
+    },
+    {
+      "path": "docs/troubleshooting.md",
+      "bytes": 3853,
+      "sha256": "32858263c178b30f53b517a73794ebc40d2be2e89184f4e1b83dab5616b20c29"
     },
     {
       "path": "docs/validation.md",
-      "bytes": 3561,
-      "sha256": "8934ca4b05b87f3ef0c6768e79a24c7fd53ed2c827c5fd2f5f90f47a02ed3e3b"
+      "bytes": 4015,
+      "sha256": "f0b9d4a9c2b8a53ab9ec8b39052ee2738fb14898ce90184d5b3c673373bc6731"
     },
     {
       "path": "examples/recording-logic/README.md",
-      "bytes": 3677,
-      "sha256": "6af9ca93521534d23a4c38b3f253a27e4d34b485eb90449af37a05751d30b188"
+      "bytes": 2188,
+      "sha256": "1a9928cb906aa78b9263bd63f8d6a122502a6a32c2d86e38107cca500c5f0b8c"
     },
     {
       "path": "examples/recording-logic/SOURCE_FILES.json",
@@ -539,6 +549,21 @@
       "modified_from_original": false
     },
     {
+      "path": "tests/test_build_setup.py",
+      "bytes": 3232,
+      "sha256": "55fe85d102d27582981e902ab06d4e26341adc824a00f2690c746c46d8f694d2"
+    },
+    {
+      "path": "tests/test_check_photo.py",
+      "bytes": 5818,
+      "sha256": "2db68cda7b7d0198b3a5060e0a43bf6e71dbcbdd4dbaf6662b5f879c3241dac1"
+    },
+    {
+      "path": "tests/test_check_setup.py",
+      "bytes": 12700,
+      "sha256": "3f61d3d32125ad5b13ec50fb8f52fbb4ccb9fdbbe656ad1e3097334387922bdf"
+    },
+    {
       "path": "tests/test_gateway.py",
       "bytes": 3018,
       "sha256": "d6bffed224235367417456b12a927d1a657fbe23c1a33f33fed77217171ce4b8",
@@ -553,6 +578,16 @@
       "modified_from_original": false
     },
     {
+      "path": "tests/test_resource_configuration.py",
+      "bytes": 9912,
+      "sha256": "b0e5732d015a86b82a42d5b5c3cf68b5d44ed5ad61c0836bbc20eb0314f49231"
+    },
+    {
+      "path": "tests/test_startup_messages.py",
+      "bytes": 2367,
+      "sha256": "7581c6f97d39846fafa4f2a93f120dd3f3196f5076b12b49b9411f6625ef5d79"
+    },
+    {
       "path": "tests/themes.test.mjs",
       "bytes": 3798,
       "sha256": "545fcea2cabda95302e0d0fcaf1842365aab1a80ccafe82e1f903d0917a3e5a0",
@@ -561,15 +596,25 @@
     },
     {
       "path": "tools/build_android.py",
-      "bytes": 3689,
-      "sha256": "171a3f0d27d2173c9c144d00d64504995deee605e11c9fffeb3a39db83362d52",
+      "bytes": 5247,
+      "sha256": "0dd16b11c9eb0ebe9c4eff47d7c745adf67493ddc402b62381c5af989fec02ab",
       "original_source_sha256": "4eff3fdf610dfd5328e4f80cae3ad7175f069e5d94825af7121fe901db784f1b",
       "modified_from_original": true
     },
     {
+      "path": "tools/check_photo.py",
+      "bytes": 3743,
+      "sha256": "a8d9cee68c10e998f090aec403a302c86056a9e88f260019c64f05020ff89acd"
+    },
+    {
+      "path": "tools/check_setup.py",
+      "bytes": 14844,
+      "sha256": "bf926454d31c065864e57f74e548de2cb222e1ab4d253a189fe0f35b8887c09c"
+    },
+    {
       "path": "tools/history_gateway.py",
-      "bytes": 15291,
-      "sha256": "51e6d281a01a9d913be439bd961a57586869c29eab43f38d510cda8e32b72de2",
+      "bytes": 16082,
+      "sha256": "f11d54fdeb1b3d4e26060b9ceca736addbada8397bb5b658d2f0ed2b7a6781f9",
       "original_source_sha256": "64293798371eb20cd6a8bf9c2d8e54ea8e0ca4241335c35f912a5bbd9848cdd2",
       "modified_from_original": true
     },
@@ -603,10 +648,10 @@
     },
     {
       "path": "tools/phone_gateway.py",
-      "bytes": 9697,
-      "sha256": "6abc2c96ca15384bc1cc214960a0dcd0f9328e36958134e6dc8f9e74418bd249",
+      "bytes": 11258,
+      "sha256": "9f1a3561b612e6dd7ae97620f1c0046095ff23041841814dde197e9af72c435e",
       "original_source_sha256": "6abc2c96ca15384bc1cc214960a0dcd0f9328e36958134e6dc8f9e74418bd249",
-      "modified_from_original": false
+      "modified_from_original": true
     },
     {
       "path": "tools/photo_recognition_gateway.py",
@@ -621,5 +666,7 @@
       "sha256": "b3ca0e6fd9a8bce8d68952cf70f1bbc5bb09e77a11722a291675f7a81a309e1b"
     }
   ],
-  "packaging_updated_date": "2026-12-08"
+  "packaging_updated_date": "2026-12-08",
+  "updated_utc": "2026-12-08T10:10:01.602586+00:00",
+  "usage_changes": "Offline prerequisite and JPEG checks, build preflight, bounded history search threads and revised English guidance."
 }

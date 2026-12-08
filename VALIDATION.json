@@ -125,5 +125,24 @@
     "bytes": 273647,
     "sha256": "96c087a8799d6cd1b5c5cfc82951ad621da31b3552d7dc080344f86d31c9b1e6",
     "scope": "separate retained Android emulator evidence; not this translated build"
+  },
+  "usage_improvements": {
+    "checked_utc": "2026-12-08T10:08:46.217937+00:00",
+    "python_unittests": {
+      "command": "python -B -m unittest discover -s tests -p test_*.py -v",
+      "passed": 64,
+      "environment": "Python 3.15 with Pillow; generated images, package stubs, loopback servers and controlled Python engine"
+    },
+    "javascript_tests": {
+      "command": "node tools/run_js_tests.mjs",
+      "passed": 33,
+      "retained_history_reply_validation": "passed"
+    },
+    "example_tests": {
+      "command": "node --test tests/minimal_recorder.test.mjs",
+      "cwd": "examples/recording-logic",
+      "passed": 7
+    },
+    "scope": "Offline setup/photo checks, Android build preflight, gateway resource settings and English guidance; no new engine inference or installed APK run."
   }
 }
