@@ -73,4 +73,4 @@ The project lead turned player feedback into requirements, compared alternatives
 
 The demonstrated prototype passed controlled Android-emulator image-to-game-to-KataGo checks. The English edition compiles and its selected tests pass. The proposed camera awaits physical integration, and a complete real-game trial on the target phone remains open. There is no pass-entry control in the current single-screen flow; an unchanged board cannot identify a pass.
 
-Large weights, credentials, private research data and hardware drawings stay outside the source package. Local generated builds are ignored. This candidate has not been published; redistribution terms and team permissions are recorded in [Third-party components](THIRD_PARTY.md).
+Large weights, credentials, private research data and hardware drawings stay outside the source package. Local generated builds are ignored. Redistribution terms and team permissions are recorded in [Third-party components](THIRD_PARTY.md).
