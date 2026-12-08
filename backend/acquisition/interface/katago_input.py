@@ -1,4 +1,4 @@
-"""Reviewed board observations and genuine game records to KataGo analysis JSON.
+"""Convert reviewed board observations and saved games to KataGo analysis JSON.
 
 Coordinates: logical top-left, row-major; 0 empty, 1 black, 2 white,
 -1 unresolved. The command writes one JSON request per line.
