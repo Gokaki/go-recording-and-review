@@ -1,4 +1,4 @@
-"""Loopback H5 photo reviewer and a persistent KataGo snapshot endpoint."""
+"""Local board recognition and KataGo snapshot-analysis API."""
 import argparse
 import base64
 import binascii
@@ -194,7 +194,7 @@ class Handler(SimpleHTTPRequestHandler):
         except (ValueError, TypeError) as error:
             self.reply(400, {'error': str(error)})
         except (ImportError, FileNotFoundError) as error:
-            self.reply(503, {'error': str(error), 'setup': 'See rgb_round/README_EN.md'})
+            self.reply(503, {'error': str(error), 'setup': 'See docs/backend-setup.md and run tools/check_setup.py in the backend Python environment.'})
         except Exception as error:
             self.reply(500, {'error': f'RGB recognition failed: {error}'})
         finally:
@@ -235,7 +235,7 @@ def main():
     purpose = 'Small input-test network; this run checks the data connection.' if args.model.name == 'test-model.bin.gz' else 'Use the model identity and visit count when comparing results.'
     with KataGoSession(args.binary.resolve(), args.config.resolve(), args.model.resolve()) as engine:
         server = create_server(engine, args.port, args.model.name, rgb_backend=args.rgb_backend, rgb_threads=args.rgb_threads, value_perspective=perspective,model_sha256=model_hash,model_purpose=purpose)
-        print(f'http://127.0.0.1:{server.server_address[1]}/portable/', flush=True)
+        print(f'Local recognition and snapshot-analysis API listening at http://127.0.0.1:{server.server_address[1]}', flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
