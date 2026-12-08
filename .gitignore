@@ -1,0 +1,13 @@
+/build/
+/dist/
+/review/
+/.venv/
+__pycache__/
+*.pyc
+*.keystore
+*.jks
+*.onnx
+*.bin.gz
+*.token
+/local-data/
+

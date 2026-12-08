@@ -1,0 +1,129 @@
+{
+  "checked_utc": "2026-12-07T13:36:45.287113+00:00",
+  "edition": "English source edition; no installation or device run",
+  "node_version": "v24.22.3",
+  "javascript_tests": {
+    "command": "node tools/run_js_tests.mjs",
+    "passed": 33,
+    "retained_history_reply_validation": "passed; no new inference"
+  },
+  "gateway_tests": {
+    "command": "python3 -B -m unittest discover -s tests -p 'test_*gateway.py' -v",
+    "passed": 18,
+    "scope": "real loopback HTTP and controlled Python engine child; no model loaded"
+  },
+  "cli_help": {
+    "phone_gateway": true,
+    "local_server": true
+  },
+  "android_build": {
+    "command": "python3 tools/build_android.py",
+    "bytes": 165639,
+    "sha256": "3ce14528e842f3b708d963b21fb22c3ebfbca1f69a41a7e69524a74b2fcf0c63",
+    "dex_sha256": "094de703c85771a1b2cd6d5b6fe405c4174d5dde3fbd9fb0cf824b8ef5e818e7",
+    "signature_verified": true,
+    "signature_details": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=Android Debug, O=Go Record, C=JP\nSigner #1 certificate SHA-256 digest: aa27990239247f4791b2a768bb419d93d9f15035ba1778446a26d1a3cfbc2ebd\nSigner #1 certificate SHA-1 digest: ad2e6c09b236b48a8acd51861f564c3b6040c077\nSigner #1 certificate MD5 digest: f3fc5e4f7d2f124c9b4df256503add61\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 2048\nSigner #1 public key SHA-256 digest: c4c27b35129a523114aafe1abfded839daa333330e38d2b601a9700e2db1ee67\nSigner #1 public key SHA-1 digest: b50f8d3e53237e8168dcd1e7a0957130a57ff75b\nSigner #1 public key MD5 digest: ee0656cf950978451326673bb5728b9f\n",
+    "minimum_api": 26,
+    "target_api": 35,
+    "asset_count": 18,
+    "all_assets_match_source": true,
+    "assets": [
+      {
+        "path": "ui/analysis-insights.mjs",
+        "sha256": "e6453a6931b4a57518e1ebf0071686a75e15123cfe6a83cc3ee51945a42228ef",
+        "matches_source": true
+      },
+      {
+        "path": "ui/camera-session.mjs",
+        "sha256": "f0235daba42de606ff63eb066a7af5326ed46ea87c6b0574f433724a4f00b7f9",
+        "matches_source": true
+      },
+      {
+        "path": "ui/core.mjs",
+        "sha256": "09cebef1160bb958e93c36668210ef8adddd63f57f5ac11e71c590ad7c1208a5",
+        "matches_source": true
+      },
+      {
+        "path": "ui/game-repository.mjs",
+        "sha256": "828a825740eb55e074047e68ebae3a9fc463d1f2cf4596fab63b945462f7a3c2",
+        "matches_source": true
+      },
+      {
+        "path": "ui/game.mjs",
+        "sha256": "fe8516a372de11439442df20f88649193f79ec1ee623ef8a4aaadc7dcdac0b21",
+        "matches_source": true
+      },
+      {
+        "path": "ui/history-analysis.mjs",
+        "sha256": "1cb0c4bf7c7fa75ec6977d4988c361e9167d58c4ec005b5af2c8154fd31be5d1",
+        "matches_source": true
+      },
+      {
+        "path": "ui/index.html",
+        "sha256": "f45585fc18639d2d276e31ba3a87b66527a5d69dc98c36b8ed537f5ce8fc4889",
+        "matches_source": true
+      },
+      {
+        "path": "ui/long-store.mjs",
+        "sha256": "9305a4dcc4d5d45a89245a3bcfc329758cff3e9056231d2bff2e3bf6515af11a",
+        "matches_source": true
+      },
+      {
+        "path": "ui/minimal-analysis.mjs",
+        "sha256": "6e84dca232132cb841b1b6eb21c0ec6615dae83110e6648f5656915f122963fd",
+        "matches_source": true
+      },
+      {
+        "path": "ui/minimal-app.mjs",
+        "sha256": "4773ef1207cfdf44e5c458deefc6c211c598225bdec165156e70a7362183c7b7",
+        "matches_source": true
+      },
+      {
+        "path": "ui/minimal-native.mjs",
+        "sha256": "3608dfa9f2fe5735faa8f43d0a5932ab5af582dc30011a6bcb76a3eb58729c56",
+        "matches_source": true
+      },
+      {
+        "path": "ui/minimal-recorder.mjs",
+        "sha256": "bda87fa6daca35264b4188c874563b3eeea79be6117120e22f18450a07c25d83",
+        "matches_source": true
+      },
+      {
+        "path": "ui/minimal.css",
+        "sha256": "fcbb1b5ff931f6c2a8ed6ed37588fb0ee6383470e182e8361bf829bf19f1c664",
+        "matches_source": true
+      },
+      {
+        "path": "ui/photo-observation.mjs",
+        "sha256": "84576ba30f96c416dbd909729a95b6098f7dddf3a1596f6a0d31064bd746c7a8",
+        "matches_source": true
+      },
+      {
+        "path": "ui/themes.mjs",
+        "sha256": "fa1cf4e09c868a1aa48cc7c1568b1abbf23ff11ab85fae3f8d5fd0bca6a43ddc",
+        "matches_source": true
+      },
+      {
+        "path": "vendor/interface/katago_request.mjs",
+        "sha256": "9a8a3c2f24ab4fc819a6e0b47cec16d89751809e7ef999b1da8de9356ddca12f",
+        "matches_source": true
+      },
+      {
+        "path": "vendor/portable/LICENSE",
+        "sha256": "60757e5f9b0d8bdbe17a3dc4aba8182a5e54a0adbc57e7198f7724d47e7776a0",
+        "matches_source": true
+      },
+      {
+        "path": "vendor/portable/analysis_review.mjs",
+        "sha256": "d73af8e13bc4910467b01b03dee070e1f046c8d181ca70c8ef94b0eaf282b0ac",
+        "matches_source": true
+      }
+    ],
+    "installed": false
+  },
+  "original_checked_apk": {
+    "bytes": 273647,
+    "sha256": "96c087a8799d6cd1b5c5cfc82951ad621da31b3552d7dc080344f86d31c9b1e6",
+    "scope": "separate retained Android emulator evidence; not this translated build"
+  }
+}

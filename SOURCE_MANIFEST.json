@@ -1,0 +1,625 @@
+{
+  "created_utc": "2026-12-07T13:40:55.173709+00:00",
+  "edition": "English source publication",
+  "excludes": [
+    "SOURCE_MANIFEST.json (self)"
+  ],
+  "generated_outputs": "All generated builds, signing keys and raw logs are retained outside this candidate directory.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 106,
+      "sha256": "0693bfa23a4bb4c1ff171b0282c434993fb0803e08c48c3e2865ac112d090f60"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7272,
+      "sha256": "4c06f3216f32057fddbde6df7dad7566e3e06f46c7b7bf67468e815968474cf9"
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "bytes": 2463,
+      "sha256": "9f450479ed745c33da74225723e99e09e5704af57e9c1bdc7bd05d65e872fca0"
+    },
+    {
+      "path": "VALIDATION.json",
+      "bytes": 5417,
+      "sha256": "d883f0332d5528f77bd464b12221b1226250fb6d41134ed0cc6e3d88290cf501"
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "bytes": 970,
+      "sha256": "70ec450f3e38478574c509348ddf0345a595e00abaab67ecedf21f659d6a07d2",
+      "original_source_sha256": "70ec450f3e38478574c509348ddf0345a595e00abaab67ecedf21f659d6a07d2",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/ui/analysis-insights.mjs",
+      "bytes": 6150,
+      "sha256": "e6453a6931b4a57518e1ebf0071686a75e15123cfe6a83cc3ee51945a42228ef",
+      "original_source_sha256": "14a425c99c762d151c189cbfcf93eabdfc80f822ba3c4fcb3d8fd4ee2c7243bd",
+      "modified_from_original": true
+    },
+    {
+      "path": "app/src/main/assets/ui/camera-session.mjs",
+      "bytes": 6677,
+      "sha256": "f0235daba42de606ff63eb066a7af5326ed46ea87c6b0574f433724a4f00b7f9",
+      "original_source_sha256": "f0235daba42de606ff63eb066a7af5326ed46ea87c6b0574f433724a4f00b7f9",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/ui/core.mjs",
+      "bytes": 10442,
+      "sha256": "09cebef1160bb958e93c36668210ef8adddd63f57f5ac11e71c590ad7c1208a5",
+      "original_source_sha256": "09cebef1160bb958e93c36668210ef8adddd63f57f5ac11e71c590ad7c1208a5",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/ui/game-repository.mjs",
+      "bytes": 4515,
+      "sha256": "828a825740eb55e074047e68ebae3a9fc463d1f2cf4596fab63b945462f7a3c2",
+      "original_source_sha256": "828a825740eb55e074047e68ebae3a9fc463d1f2cf4596fab63b945462f7a3c2",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/ui/game.mjs",
+      "bytes": 8375,
+      "sha256": "fe8516a372de11439442df20f88649193f79ec1ee623ef8a4aaadc7dcdac0b21",
+      "original_source_sha256": "fe8516a372de11439442df20f88649193f79ec1ee623ef8a4aaadc7dcdac0b21",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/ui/history-analysis.mjs",
+      "bytes": 5917,
+      "sha256": "1cb0c4bf7c7fa75ec6977d4988c361e9167d58c4ec005b5af2c8154fd31be5d1",
+      "original_source_sha256": "1cb0c4bf7c7fa75ec6977d4988c361e9167d58c4ec005b5af2c8154fd31be5d1",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/ui/index.html",
+      "bytes": 4343,
+      "sha256": "f45585fc18639d2d276e31ba3a87b66527a5d69dc98c36b8ed537f5ce8fc4889",
+      "original_source_sha256": "1e8e568018797baca29b43ec44ba73416f5e1e780856a606434f31b24c74280d",
+      "modified_from_original": true
+    },
+    {
+      "path": "app/src/main/assets/ui/long-store.mjs",
+      "bytes": 11263,
+      "sha256": "9305a4dcc4d5d45a89245a3bcfc329758cff3e9056231d2bff2e3bf6515af11a",
+      "original_source_sha256": "9305a4dcc4d5d45a89245a3bcfc329758cff3e9056231d2bff2e3bf6515af11a",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/ui/minimal-analysis.mjs",
+      "bytes": 14679,
+      "sha256": "6e84dca232132cb841b1b6eb21c0ec6615dae83110e6648f5656915f122963fd",
+      "original_source_sha256": "6e84dca232132cb841b1b6eb21c0ec6615dae83110e6648f5656915f122963fd",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/ui/minimal-app.mjs",
+      "bytes": 34514,
+      "sha256": "4773ef1207cfdf44e5c458deefc6c211c598225bdec165156e70a7362183c7b7",
+      "original_source_sha256": "381ede8f3de0b826f85f5cbcd315f8320d6d3bd7efbb832076c875015a9aa268",
+      "modified_from_original": true
+    },
+    {
+      "path": "app/src/main/assets/ui/minimal-native.mjs",
+      "bytes": 1269,
+      "sha256": "3608dfa9f2fe5735faa8f43d0a5932ab5af582dc30011a6bcb76a3eb58729c56",
+      "original_source_sha256": "3608dfa9f2fe5735faa8f43d0a5932ab5af582dc30011a6bcb76a3eb58729c56",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/ui/minimal-recorder.mjs",
+      "bytes": 4419,
+      "sha256": "bda87fa6daca35264b4188c874563b3eeea79be6117120e22f18450a07c25d83",
+      "original_source_sha256": "bda87fa6daca35264b4188c874563b3eeea79be6117120e22f18450a07c25d83",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/ui/minimal.css",
+      "bytes": 7312,
+      "sha256": "fcbb1b5ff931f6c2a8ed6ed37588fb0ee6383470e182e8361bf829bf19f1c664",
+      "original_source_sha256": "fcbb1b5ff931f6c2a8ed6ed37588fb0ee6383470e182e8361bf829bf19f1c664",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/ui/photo-observation.mjs",
+      "bytes": 2787,
+      "sha256": "84576ba30f96c416dbd909729a95b6098f7dddf3a1596f6a0d31064bd746c7a8",
+      "original_source_sha256": "84576ba30f96c416dbd909729a95b6098f7dddf3a1596f6a0d31064bd746c7a8",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/ui/themes.mjs",
+      "bytes": 4805,
+      "sha256": "fa1cf4e09c868a1aa48cc7c1568b1abbf23ff11ab85fae3f8d5fd0bca6a43ddc",
+      "original_source_sha256": "605bbfa02968fbd870f1fa84ff9fa4fb2e8f608b84fa0c49bf579924701d0903",
+      "modified_from_original": true
+    },
+    {
+      "path": "app/src/main/assets/vendor/interface/katago_request.mjs",
+      "bytes": 2483,
+      "sha256": "9a8a3c2f24ab4fc819a6e0b47cec16d89751809e7ef999b1da8de9356ddca12f",
+      "original_source_sha256": "9a8a3c2f24ab4fc819a6e0b47cec16d89751809e7ef999b1da8de9356ddca12f",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/vendor/portable/LICENSE",
+      "bytes": 1373,
+      "sha256": "60757e5f9b0d8bdbe17a3dc4aba8182a5e54a0adbc57e7198f7724d47e7776a0",
+      "original_source_sha256": "60757e5f9b0d8bdbe17a3dc4aba8182a5e54a0adbc57e7198f7724d47e7776a0",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/assets/vendor/portable/analysis_review.mjs",
+      "bytes": 5286,
+      "sha256": "d73af8e13bc4910467b01b03dee070e1f046c8d181ca70c8ef94b0eaf282b0ac",
+      "original_source_sha256": "d73af8e13bc4910467b01b03dee070e1f046c8d181ca70c8ef94b0eaf282b0ac",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/java/org/gorecord/prototype/BuildConfig.java",
+      "bytes": 95,
+      "sha256": "e6c98b947277bbf95c99b4d3756a9d056330faf0a18a4ed3de58ee5cc24d8bc0",
+      "original_source_sha256": "e6c98b947277bbf95c99b4d3756a9d056330faf0a18a4ed3de58ee5cc24d8bc0",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/java/org/gorecord/prototype/CameraRequests.java",
+      "bytes": 8426,
+      "sha256": "3902cd80b62b4816d682869f7f3b26508e45e3b125b57a18343280333ab0bfcc",
+      "original_source_sha256": "3902cd80b62b4816d682869f7f3b26508e45e3b125b57a18343280333ab0bfcc",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/java/org/gorecord/prototype/GameBackup.java",
+      "bytes": 37944,
+      "sha256": "88e7574c9241859e5fd9704cd87bb626cd076a8bcb49700ab8129c3a0090fbc7",
+      "original_source_sha256": "88e7574c9241859e5fd9704cd87bb626cd076a8bcb49700ab8129c3a0090fbc7",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/java/org/gorecord/prototype/LongNativeStorage.java",
+      "bytes": 16562,
+      "sha256": "cd917ddbdb645ba9e72d4fbfac0b2677006b92b84fd3b7a6852d0f7303168c5c",
+      "original_source_sha256": "cd917ddbdb645ba9e72d4fbfac0b2677006b92b84fd3b7a6852d0f7303168c5c",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/java/org/gorecord/prototype/MainActivity.java",
+      "bytes": 36805,
+      "sha256": "460e67491847ad18750497c5eb3163c654990d2ba67e7bb655e2f2cc17c84681",
+      "original_source_sha256": "27264963659ef913ec9bb52ccf74380f7f56a23962f6ba844df3425745097001",
+      "modified_from_original": true
+    },
+    {
+      "path": "app/src/main/java/org/gorecord/prototype/NativeRecordStore.java",
+      "bytes": 21571,
+      "sha256": "9297d6c0e434ca680f5d01dee1b1e284c466d622ce5e12e6e4d1dd9137e5716c",
+      "original_source_sha256": "9297d6c0e434ca680f5d01dee1b1e284c466d622ce5e12e6e4d1dd9137e5716c",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/java/org/gorecord/prototype/PhotoRecognitionRequests.java",
+      "bytes": 7389,
+      "sha256": "a5cccc713eaa420f2da201ab6e302daa4b9b65cd32f39e1902b554f64c71dfb8",
+      "original_source_sha256": "a5cccc713eaa420f2da201ab6e302daa4b9b65cd32f39e1902b554f64c71dfb8",
+      "modified_from_original": false
+    },
+    {
+      "path": "app/src/main/res/drawable/app_icon.xml",
+      "bytes": 616,
+      "sha256": "83093e0d45d6e42efd9be4895763ec90ee0684b10af86257aa3e595841d3bc17",
+      "original_source_sha256": "83093e0d45d6e42efd9be4895763ec90ee0684b10af86257aa3e595841d3bc17",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/integration_round/hand_check.py",
+      "bytes": 2832,
+      "sha256": "781dc390db41494b07e5084871d6692195b643c0e26c47a213e8db732c01ffa2",
+      "original_source_sha256": "781dc390db41494b07e5084871d6692195b643c0e26c47a213e8db732c01ffa2",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/integration_round/katago_session.py",
+      "bytes": 9424,
+      "sha256": "b588ce92e38ac23a4a84b47fd76bcea55998562f0a9331524823747513318b54",
+      "original_source_sha256": "b588ce92e38ac23a4a84b47fd76bcea55998562f0a9331524823747513318b54",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/integration_round/local_server.py",
+      "bytes": 12860,
+      "sha256": "fb2fc542075c74757a68ab890f5520f0135e829d19d1ddef543920e3862b8802",
+      "original_source_sha256": "aa7b3b554a6ae1e2776f20b12536679052b85472f98f89851fd30dd8453c2a20",
+      "modified_from_original": true
+    },
+    {
+      "path": "backend/acquisition/integration_round/trained_engine.cfg",
+      "bytes": 229,
+      "sha256": "cc1d377b4558c708ec8a273bb5367831039d98314fb974bc248b03eb2639c47b",
+      "original_source_sha256": "cc1d377b4558c708ec8a273bb5367831039d98314fb974bc248b03eb2639c47b",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/interface/katago_input.py",
+      "bytes": 11097,
+      "sha256": "e80f71f4af7abdcc0f2fc0fdb2632fd9561d91b98b04071cf8a2639d52d7ed63",
+      "original_source_sha256": "e80f71f4af7abdcc0f2fc0fdb2632fd9561d91b98b04071cf8a2639d52d7ed63",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/accelerator/runtime_options.py",
+      "bytes": 4043,
+      "sha256": "ce237981728cd58dc23b544db9d539351e02500fccec6c0a7fb2abf92398694f",
+      "original_source_sha256": "ce237981728cd58dc23b544db9d539351e02500fccec6c0a7fb2abf92398694f",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/code/LICENSE.txt",
+      "bytes": 1236,
+      "sha256": "06604a107ceb41db31d395ac231b47fb63bdb010a9cbe3d7321d9c3dcbe36589",
+      "original_source_sha256": "06604a107ceb41db31d395ac231b47fb63bdb010a9cbe3d7321d9c3dcbe36589",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/code/hand_detection/hands.py",
+      "bytes": 6113,
+      "sha256": "fbe9869d32c4fab8489fc2c884d63c90f99fbfa411c94db0e75a5a00188cc97f",
+      "original_source_sha256": "fbe9869d32c4fab8489fc2c884d63c90f99fbfa411c94db0e75a5a00188cc97f",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/code/hand_detection/integration.py",
+      "bytes": 3187,
+      "sha256": "4a6a867732f8ed687a907a60164debce5cd94e87c9312787705fb31425522722",
+      "original_source_sha256": "4a6a867732f8ed687a907a60164debce5cd94e87c9312787705fb31425522722",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/code/moku_composite.py",
+      "bytes": 7505,
+      "sha256": "6e1a7dcc5199975e375b1517fed518e82c45321cdd5d4e646fa81747acd5f545",
+      "original_source_sha256": "6e1a7dcc5199975e375b1517fed518e82c45321cdd5d4e646fa81747acd5f545",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/code/moku_recognizer.py",
+      "bytes": 11739,
+      "sha256": "6595554d500e431fbee46d39beac358e5956d079812e175f5f474ea364c66e73",
+      "original_source_sha256": "6595554d500e431fbee46d39beac358e5956d079812e175f5f474ea364c66e73",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/code/moku_variants.py",
+      "bytes": 5421,
+      "sha256": "d39e7e10cbb3f55809137479a2fce0a2bea3d6581f774ed0a4b74ffbbef3dd42",
+      "original_source_sha256": "d39e7e10cbb3f55809137479a2fce0a2bea3d6581f774ed0a4b74ffbbef3dd42",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/code/runtime_dependencies.py",
+      "bytes": 1086,
+      "sha256": "c3f3926a34bca2e8457bea2c8ca103ddd10782ae7784e955f1140b8c8a6895f6",
+      "original_source_sha256": "c3f3926a34bca2e8457bea2c8ca103ddd10782ae7784e955f1140b8c8a6895f6",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/code/weak_evidence_export.py",
+      "bytes": 2384,
+      "sha256": "ec6f6f022a2fa7f2b21f10c0afeedda064e98095ff8dc8fac19a2916f19e9550",
+      "original_source_sha256": "ec6f6f022a2fa7f2b21f10c0afeedda064e98095ff8dc8fac19a2916f19e9550",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/corners/propose.py",
+      "bytes": 3977,
+      "sha256": "06240015703048b89a4b72b60f6a5775a7e9fc42ccb80a913c25e623d2d531fe",
+      "original_source_sha256": "06240015703048b89a4b72b60f6a5775a7e9fc42ccb80a913c25e623d2d531fe",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/models/AGPL-3.0.txt",
+      "bytes": 33860,
+      "sha256": "382b30e881502027c0471b124a2a50eef71008b36aee85cab30dc01931712666",
+      "original_source_sha256": "382b30e881502027c0471b124a2a50eef71008b36aee85cab30dc01931712666",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/models/hand_detection/handpose_estimation_mediapipe_LICENSE",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "original_source_sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/models/hand_detection/handpose_estimation_mediapipe_README.md",
+      "bytes": 1770,
+      "sha256": "f1bc7b239dd1ec571f40a23740b1a8d5a2a4c3840afedc9cce0c6e41034d3b4a",
+      "original_source_sha256": "1677da308d16a155ddbff720ad612abb38117e298a532f8b63b2935b31106e6a",
+      "modified_from_original": true
+    },
+    {
+      "path": "backend/acquisition/rgb_round/models/hand_detection/handpose_estimation_mediapipe_mp_handpose.py",
+      "bytes": 9463,
+      "sha256": "7d67bfc645f8807496af26b8f393e084d72113cf5293a520b0e9905e9a331aa5",
+      "original_source_sha256": "7d67bfc645f8807496af26b8f393e084d72113cf5293a520b0e9905e9a331aa5",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/models/hand_detection/palm_detection_mediapipe_LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "original_source_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/models/hand_detection/palm_detection_mediapipe_README.md",
+      "bytes": 2124,
+      "sha256": "87e71a605116d811adbacda65c2f30754ac4473cd8013f80bc9bacf0925c59ba",
+      "original_source_sha256": "b65e38ecbb12a2869772d38b30442097ad5494f798c9963169dd185b009d51e2",
+      "modified_from_original": true
+    },
+    {
+      "path": "backend/acquisition/rgb_round/models/hand_detection/palm_detection_mediapipe_mp_palmdet.py",
+      "bytes": 93560,
+      "sha256": "f06ce44a9b77e12b49d72416388829fd1a481ffe7a516d914e5a8c6ca50710be",
+      "original_source_sha256": "f06ce44a9b77e12b49d72416388829fd1a481ffe7a516d914e5a8c6ca50710be",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/models/hand_detection/provenance.json",
+      "bytes": 1130,
+      "sha256": "1cbb4abd9a53ed410934b9cec26872f4c6d76997b228a1e42a6e582879ca2bab",
+      "original_source_sha256": "1cbb4abd9a53ed410934b9cec26872f4c6d76997b228a1e42a6e582879ca2bab",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/models/moku_model_card.md",
+      "bytes": 1834,
+      "sha256": "de8afd80d54a91db14ced59875c428c747ccdc5c18d2bc88e79000c597261686",
+      "original_source_sha256": "de8afd80d54a91db14ced59875c428c747ccdc5c18d2bc88e79000c597261686",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/models/preprocessor_config.json",
+      "bytes": 424,
+      "sha256": "ad23fcbc83d9a6d60dc1982d1db56ec128da9621b8344cee8ef948f95ad7d551",
+      "original_source_sha256": "ad23fcbc83d9a6d60dc1982d1db56ec128da9621b8344cee8ef948f95ad7d551",
+      "modified_from_original": false
+    },
+    {
+      "path": "backend/acquisition/rgb_round/models/provenance.json",
+      "bytes": 2019,
+      "sha256": "489891ffa274c039caf32fee602ca26861477e9504c3c9441302b9b5f32e88bb",
+      "original_source_sha256": "489891ffa274c039caf32fee602ca26861477e9504c3c9441302b9b5f32e88bb",
+      "modified_from_original": false
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 4009,
+      "sha256": "deab8c1def8d2a26eab24ec3a482462e0bd6d420d257f13282e7e4dbfc82b7cf"
+    },
+    {
+      "path": "docs/assets/app-preview.png",
+      "bytes": 305212,
+      "sha256": "34e459dd5ebc73b5f268cfe1d0e9bcb43f49cce589b56e482e35c6abb85910fa"
+    },
+    {
+      "path": "docs/backend-setup.md",
+      "bytes": 5444,
+      "sha256": "492a7be49f8e42486b005b740e015f31b9e85fbdc64d468f2519787115202ce3"
+    },
+    {
+      "path": "docs/build-android.md",
+      "bytes": 2189,
+      "sha256": "0234712bd1d0dbfc8103ba29c53ce9b9959662a58dbf8f163353c2e93facc303"
+    },
+    {
+      "path": "docs/camera-interface.md",
+      "bytes": 3343,
+      "sha256": "4397a9dd023a797dc0ff5cbbaf65f7a67026ea8375f3bb9dbba0c356cec54ef4"
+    },
+    {
+      "path": "docs/contributions.md",
+      "bytes": 2599,
+      "sha256": "9f06b72b86d9ce295c7307e7aa668d20a028b7878459dc1e552dc3fa935546e5"
+    },
+    {
+      "path": "docs/hardware.md",
+      "bytes": 3281,
+      "sha256": "25546d84a688984c1ea6dbdce7e2df973ddd19562a0fb87f2bac42d2f04890b8"
+    },
+    {
+      "path": "docs/source-edition.md",
+      "bytes": 3477,
+      "sha256": "107c3fe47c8f54bfdfe012d5b37f9450af05ee631cb09c1560fecfabde8187d9"
+    },
+    {
+      "path": "docs/validation.md",
+      "bytes": 3561,
+      "sha256": "8934ca4b05b87f3ef0c6768e79a24c7fd53ed2c827c5fd2f5f90f47a02ed3e3b"
+    },
+    {
+      "path": "examples/recording-logic/README.md",
+      "bytes": 3677,
+      "sha256": "6af9ca93521534d23a4c38b3f253a27e4d34b485eb90449af37a05751d30b188"
+    },
+    {
+      "path": "examples/recording-logic/SOURCE_FILES.json",
+      "bytes": 856,
+      "sha256": "5e18c335aaf0d315053c67459f04d4324bbb40a612db8fe5c4e4950323e2bb61"
+    },
+    {
+      "path": "examples/recording-logic/TEST_RESULT.json",
+      "bytes": 320,
+      "sha256": "145af2cf66040aa46972280db1bb37e406d99f6a4436fd47f2ed9e92e8a7cc1a"
+    },
+    {
+      "path": "examples/recording-logic/app/src/main/assets/ui/game.mjs",
+      "bytes": 8375,
+      "sha256": "fe8516a372de11439442df20f88649193f79ec1ee623ef8a4aaadc7dcdac0b21"
+    },
+    {
+      "path": "examples/recording-logic/app/src/main/assets/ui/minimal-recorder.mjs",
+      "bytes": 4419,
+      "sha256": "bda87fa6daca35264b4188c874563b3eeea79be6117120e22f18450a07c25d83"
+    },
+    {
+      "path": "examples/recording-logic/assets/app-preview.png",
+      "bytes": 305212,
+      "sha256": "34e459dd5ebc73b5f268cfe1d0e9bcb43f49cce589b56e482e35c6abb85910fa"
+    },
+    {
+      "path": "examples/recording-logic/test-output.txt",
+      "bytes": 788,
+      "sha256": "578ab321006911ecd9717fbf15e58c7cc0e20056f956d69b76743407423967aa"
+    },
+    {
+      "path": "examples/recording-logic/tests/minimal_recorder.test.mjs",
+      "bytes": 4966,
+      "sha256": "0ccbad96f4926d0bd49e7e8033c459e540eb4eae1872b241052e075651fa37ec"
+    },
+    {
+      "path": "licenses/KataGo-LICENSE.txt",
+      "bytes": 2616,
+      "sha256": "ead22455d923920cd152546d89e4f415c94d6b580aa109fda3b57a69c57c32e0",
+      "original_source_sha256": "ead22455d923920cd152546d89e4f415c94d6b580aa109fda3b57a69c57c32e0",
+      "modified_from_original": false
+    },
+    {
+      "path": "licenses/KataGo-network-license.html",
+      "bytes": 9605,
+      "sha256": "590837548c66daca592955910aeeea36634daa49c722b1a80f6e24c0b714657e",
+      "original_source_sha256": "590837548c66daca592955910aeeea36634daa49c722b1a80f6e24c0b714657e",
+      "modified_from_original": false
+    },
+    {
+      "path": "requirements-backend.txt",
+      "bytes": 253,
+      "sha256": "3d11ca54cf0fa2296f4aa44eedff721a4be4ad1d0e17df8b8f8752a326b35924",
+      "original_source_sha256": "3d11ca54cf0fa2296f4aa44eedff721a4be4ad1d0e17df8b8f8752a326b35924",
+      "modified_from_original": false
+    },
+    {
+      "path": "tests/analysis_insights.test.mjs",
+      "bytes": 4764,
+      "sha256": "a8a7ef4214311e44c949f9f40d59d866fc5d909eee4d05dfa199e42df8d00262",
+      "original_source_sha256": "ff57d0b643adfde754e3bb250f9a8996dd946dc457185faece38830f41fa1fa5",
+      "modified_from_original": true
+    },
+    {
+      "path": "tests/history_native_receipt_20261201.json",
+      "bytes": 28787,
+      "sha256": "28a3121f1a174a5135826853cc1260f073d5bc6f5f74359aca3683ec0d28dfdd",
+      "original_source_sha256": "28a3121f1a174a5135826853cc1260f073d5bc6f5f74359aca3683ec0d28dfdd",
+      "modified_from_original": false
+    },
+    {
+      "path": "tests/history_response.mjs",
+      "bytes": 1632,
+      "sha256": "9ac08e83fe465d17f021f1f6b09cc9f192f623fa7d35d303e3bb20896b16d874",
+      "original_source_sha256": "9ac08e83fe465d17f021f1f6b09cc9f192f623fa7d35d303e3bb20896b16d874",
+      "modified_from_original": false
+    },
+    {
+      "path": "tests/minimal_analysis.test.mjs",
+      "bytes": 11778,
+      "sha256": "4a499367e15ef6ff466888998ceafb384fa40e510c0e44d86470827ff999c30d",
+      "original_source_sha256": "4a499367e15ef6ff466888998ceafb384fa40e510c0e44d86470827ff999c30d",
+      "modified_from_original": false
+    },
+    {
+      "path": "tests/minimal_recorder.test.mjs",
+      "bytes": 4966,
+      "sha256": "0ccbad96f4926d0bd49e7e8033c459e540eb4eae1872b241052e075651fa37ec",
+      "original_source_sha256": "0ccbad96f4926d0bd49e7e8033c459e540eb4eae1872b241052e075651fa37ec",
+      "modified_from_original": false
+    },
+    {
+      "path": "tests/test_gateway.py",
+      "bytes": 3018,
+      "sha256": "d6bffed224235367417456b12a927d1a657fbe23c1a33f33fed77217171ce4b8",
+      "original_source_sha256": "d6bffed224235367417456b12a927d1a657fbe23c1a33f33fed77217171ce4b8",
+      "modified_from_original": false
+    },
+    {
+      "path": "tests/test_history_gateway.py",
+      "bytes": 14546,
+      "sha256": "ed2187e06740fb182ffbcb73dd9adee6e206a174264881b5d642756dbfdbb3e8",
+      "original_source_sha256": "ed2187e06740fb182ffbcb73dd9adee6e206a174264881b5d642756dbfdbb3e8",
+      "modified_from_original": false
+    },
+    {
+      "path": "tests/themes.test.mjs",
+      "bytes": 3798,
+      "sha256": "545fcea2cabda95302e0d0fcaf1842365aab1a80ccafe82e1f903d0917a3e5a0",
+      "original_source_sha256": "545fcea2cabda95302e0d0fcaf1842365aab1a80ccafe82e1f903d0917a3e5a0",
+      "modified_from_original": false
+    },
+    {
+      "path": "tools/build_android.py",
+      "bytes": 3689,
+      "sha256": "171a3f0d27d2173c9c144d00d64504995deee605e11c9fffeb3a39db83362d52",
+      "original_source_sha256": "4eff3fdf610dfd5328e4f80cae3ad7175f069e5d94825af7121fe901db784f1b",
+      "modified_from_original": true
+    },
+    {
+      "path": "tools/history_gateway.py",
+      "bytes": 15291,
+      "sha256": "51e6d281a01a9d913be439bd961a57586869c29eab43f38d510cda8e32b72de2",
+      "original_source_sha256": "64293798371eb20cd6a8bf9c2d8e54ea8e0ca4241335c35f912a5bbd9848cdd2",
+      "modified_from_original": true
+    },
+    {
+      "path": "tools/long_record_store/android/LongRecordStore.java",
+      "bytes": 27151,
+      "sha256": "17b95fb796d7e989a39b1cff2ea9e224096b1a68b339526a1e8a2c7b3e500a36",
+      "original_source_sha256": "17b95fb796d7e989a39b1cff2ea9e224096b1a68b339526a1e8a2c7b3e500a36",
+      "modified_from_original": false
+    },
+    {
+      "path": "tools/long_record_store/archive/java/UstarArchive.java",
+      "bytes": 23258,
+      "sha256": "39e3cbf4f349ac932fd09d43826b850fcaa390a6cc8ec54aa8e4cfd9acb64c95",
+      "original_source_sha256": "39e3cbf4f349ac932fd09d43826b850fcaa390a6cc8ec54aa8e4cfd9acb64c95",
+      "modified_from_original": false
+    },
+    {
+      "path": "tools/long_record_store/backup/java/LongGameBackup.java",
+      "bytes": 20509,
+      "sha256": "c0ea4a2e6a9820486148d556f39469a59435ea7f236d0f02a58e5ee8f3b82271",
+      "original_source_sha256": "c0ea4a2e6a9820486148d556f39469a59435ea7f236d0f02a58e5ee8f3b82271",
+      "modified_from_original": false
+    },
+    {
+      "path": "tools/long_record_store/backup/java/LongGameRestore.java",
+      "bytes": 24991,
+      "sha256": "2feb2b04f2b5d33adb356857acd4922565104a31504de1184891e71a3c080c18",
+      "original_source_sha256": "2feb2b04f2b5d33adb356857acd4922565104a31504de1184891e71a3c080c18",
+      "modified_from_original": false
+    },
+    {
+      "path": "tools/phone_gateway.py",
+      "bytes": 9697,
+      "sha256": "6abc2c96ca15384bc1cc214960a0dcd0f9328e36958134e6dc8f9e74418bd249",
+      "original_source_sha256": "6abc2c96ca15384bc1cc214960a0dcd0f9328e36958134e6dc8f9e74418bd249",
+      "modified_from_original": false
+    },
+    {
+      "path": "tools/photo_recognition_gateway.py",
+      "bytes": 3157,
+      "sha256": "1f027d3ce460eb55cda38623f667717d4dd1e4ce009578147fe20804ff106b6d",
+      "original_source_sha256": "1f027d3ce460eb55cda38623f667717d4dd1e4ce009578147fe20804ff106b6d",
+      "modified_from_original": false
+    },
+    {
+      "path": "tools/run_js_tests.mjs",
+      "bytes": 533,
+      "sha256": "b3ca0e6fd9a8bce8d68952cf70f1bbc5bb09e77a11722a291675f7a81a309e1b"
+    }
+  ],
+  "packaging_updated_date": "2026-12-08"
+}

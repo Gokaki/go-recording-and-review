@@ -1,0 +1,7 @@
+# Observed working Python3.12 runtime on 13 November2026.
+# Install in a project .venv for another computer; target-board packages are assessed separately.
+numpy==2.3.5
+Pillow==12.3.0
+opencv-python-headless==4.13.0.92
+onnxruntime==1.31.1
+sgfmill==1.1.1
