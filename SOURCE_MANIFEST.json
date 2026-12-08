@@ -409,8 +409,8 @@
     },
     {
       "path": "docs/backend-setup.md",
-      "bytes": 7098,
-      "sha256": "ce3bbc8ebc844cbf3ba8c5442b1487198c370dd1c9cfb850e68284301894bd41"
+      "bytes": 7131,
+      "sha256": "6c942b592064533300ada0dcc2061d525972c6e0f942f68f53ffc941142efa42"
     },
     {
       "path": "docs/build-android.md",
@@ -419,8 +419,8 @@
     },
     {
       "path": "docs/camera-interface.md",
-      "bytes": 3240,
-      "sha256": "cc9e8d3b407dfb4a6d85c5e0419300cc853bc2d8c6357587564b46a8c705b51c"
+      "bytes": 3250,
+      "sha256": "97b0cdcd3e2f6fccf8caecb923370439de1b0530ea7882e6584a54b03c3c50a9"
     },
     {
       "path": "docs/contributions.md",
@@ -439,8 +439,8 @@
     },
     {
       "path": "docs/source-edition.md",
-      "bytes": 3307,
-      "sha256": "e362b57793259f71d318c64a542e5e0a6d44aa9e1145b65b2dcc1f6339fdc3d8"
+      "bytes": 3248,
+      "sha256": "ba20ed7265d444ae5533d69d4f9a8a4a69fe01ae22b6ed7f0a3217079d7204ba"
     },
     {
       "path": "docs/troubleshooting.md",
@@ -449,8 +449,8 @@
     },
     {
       "path": "docs/validation.md",
-      "bytes": 4015,
-      "sha256": "f0b9d4a9c2b8a53ab9ec8b39052ee2738fb14898ce90184d5b3c673373bc6731"
+      "bytes": 3931,
+      "sha256": "b4795749a61ba99c9fa636e9d58dd17fb7c29741423983122a362edb1d1ed09f"
     },
     {
       "path": "examples/recording-logic/README.md",
@@ -667,6 +667,6 @@
     }
   ],
   "packaging_updated_date": "2026-12-08",
-  "updated_utc": "2026-12-08T10:10:01.602586+00:00",
+  "updated_utc": "2026-12-08T10:32:37.509248+00:00",
   "usage_changes": "Offline prerequisite and JPEG checks, build preflight, bounded history search threads and revised English guidance."
 }
