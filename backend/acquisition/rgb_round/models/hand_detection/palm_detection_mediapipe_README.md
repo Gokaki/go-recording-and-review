@@ -1,4 +1,5 @@
-> Source edition: relative references point to the pinned upstream tree; example media and dataset links are omitted.
+> Upstream model documentation. Run the demo commands below in the [pinned OpenCV Zoo directory](https://github.com/opencv/opencv_zoo/tree/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/palm_detection_mediapipe). For this project, use [desktop setup](../../../../../docs/backend-setup.md).
+
 
 # Palm detector from MediaPipe Handpose
 
