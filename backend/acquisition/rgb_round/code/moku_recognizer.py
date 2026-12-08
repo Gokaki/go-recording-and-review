@@ -1,7 +1,7 @@
-"""RGB-MODEL12: independently written manual-grid adapter for public Moku-v4.
+"""Recognise Go stones from a local image and supplied board corners with Moku-v4.
 
 Adapter code: MIT. Model and upstream Moku/Kaya: AGPL-3.0; see models/provenance.json.
-No upstream source is vendored. This is not Kaya's automatic corner pipeline.
+The command writes a JSON observation using the supplied grid geometry.
 """
 from __future__ import annotations
 

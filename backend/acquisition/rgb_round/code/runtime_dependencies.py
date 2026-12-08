@@ -22,4 +22,4 @@ def prepare_dependency(name):
         if directory.is_dir():
             if str(directory) not in sys.path:sys.path.insert(0,str(directory))
             return str(directory)
-    raise ImportError(f'Install {name} for this operating system and Python version with requirements-demo.txt.')
+    raise ImportError(f'Install {name} in the backend Python environment with requirements-backend.txt.')
