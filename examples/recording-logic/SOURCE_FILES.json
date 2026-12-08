@@ -1,0 +1,26 @@
+{
+  "copied_at_utc": "2026-12-07T13:02:10.222283+00:00",
+  "files": [
+    {
+      "path": "app/src/main/assets/ui/game.mjs",
+      "sha256": "fe8516a372de11439442df20f88649193f79ec1ee623ef8a4aaadc7dcdac0b21",
+      "bytes": 8375
+    },
+    {
+      "path": "app/src/main/assets/ui/minimal-recorder.mjs",
+      "sha256": "bda87fa6daca35264b4188c874563b3eeea79be6117120e22f18450a07c25d83",
+      "bytes": 4419
+    },
+    {
+      "path": "tests/minimal_recorder.test.mjs",
+      "sha256": "0ccbad96f4926d0bd49e7e8033c459e540eb4eae1872b241052e075651fa37ec",
+      "bytes": 4966
+    },
+    {
+      "path": "assets/app-preview.png",
+      "sha256": "34e459dd5ebc73b5f268cfe1d0e9bcb43f49cce589b56e482e35c6abb85910fa",
+      "bytes": 305212
+    }
+  ],
+  "scope": "Selected unchanged project files and an English-language screenshot; not the complete application"
+}

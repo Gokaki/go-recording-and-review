@@ -1,0 +1,15 @@
+✔ a legal move needs distinct stable observations; unchanged photographs never create more moves (2.858ms)
+✔ short occlusion keeps the record; a long unclear interval pauses it (0.494583ms)
+✔ a wall-clock gap or backwards receipt cannot silently extend the move history (0.425917ms)
+✔ a preexisting board is setup, and the first new stone determines the actual next player (1.228667ms)
+✔ several missed moves are not invented from one final board (0.408292ms)
+✔ capture cleanup is accepted only after the whole resulting legal position is visible (0.260667ms)
+✔ a transient nonempty first frame does not replace a subsequent clear empty starting board (0.225ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36.8825
