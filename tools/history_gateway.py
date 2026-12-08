@@ -27,6 +27,8 @@ MAX_REVISION = 2**53 - 1
 # Covers the current 120 s mobile bridge wait and bounded 8 s HTTP body read.
 QUERY_RETENTION_SECONDS = 180
 MAX_TRACKED_QUERIES = 1024
+DEFAULT_SEARCH_THREADS = 1
+MAX_SEARCH_THREADS = 4
 
 
 class AnalysisCancelled(Exception):
@@ -43,6 +45,12 @@ class AnalysisBusy(Exception):
 
 class EngineRejected(Exception):
     pass
+
+
+def validate_search_threads(value):
+    if type(value) is not int or not 1 <= value <= MAX_SEARCH_THREADS:
+        raise ValueError(f'search_threads must be an integer from 1 through {MAX_SEARCH_THREADS}')
+    return value
 
 
 def query_identifier(value):
@@ -82,14 +90,14 @@ def prepare_history(body):
         raise ValueError('Each move must contain a player and a GTP coordinate or pass')
     turn = body.get('selected_turn')
     if type(turn) is not int or not 0 <= turn <= len(moves):
-        raise ValueError('selected_turn must count moves from 0 through len(moves)')
+        raise ValueError(f'selected_turn must be an integer from 0 through {len(moves)}')
     automatic = body.get('analysis_origin') == 'automatic-recording'
     if automatic:
         if record.get('reviewed') is not False:
-            raise ValueError('Automatic recording must retain reviewed:false')
+            raise ValueError('Automatic recording requires reviewed:false')
         size=game_rules.board_size(record.get('board_size'))
         if record.get('coordinate_system')!='top-left-row-major':
-            raise ValueError('Confirm the logical board orientation')
+            raise ValueError('Set coordinate_system to top-left-row-major')
         initial=game_rules.flat_board(record.get('initial_states'),size)
         game_rules.check_setup(initial,size)
         rules,komi,player=record.get('rules'),record.get('komi'),record.get('initial_player')
@@ -97,7 +105,7 @@ def prepare_history(body):
             raise ValueError('Select a supported rule set')
         if type(komi) not in (int,float) or not math.isfinite(komi) or not -400<=komi<=400 or (2*komi)%1:
             raise ValueError('Komi must be an integer or half-integer in [-400,400]')
-        if player not in ('B','W'):raise ValueError('Supply the initial player')
+        if player not in ('B','W'):raise ValueError('Set initial_player to B or W')
         final,next_player,_=game_rules.replay(initial,moves,size,player,rules)
         if game_rules.flat_board(record['current_states'],size)!=final or record['player_to_move']!=next_player:
             raise ValueError('Move history does not reproduce the recorded final position and player')
@@ -189,7 +197,8 @@ class MobileKataGoSession(KataGoSession):
 class HistoryAnalysis:
     def __init__(self, binary=DEFAULT_BINARY, model=DEFAULT_MODEL, *, timeout=30, grace=1,
                  session_factory=MobileKataGoSession, retention=QUERY_RETENTION_SECONDS,
-                 query_limit=MAX_TRACKED_QUERIES):
+                 query_limit=MAX_TRACKED_QUERIES, search_threads=DEFAULT_SEARCH_THREADS):
+        self.search_threads = validate_search_threads(search_threads)
         self.binary = Path(binary).expanduser().resolve()
         self.model = Path(model).expanduser().resolve()
         self.timeout = timeout
@@ -229,8 +238,14 @@ class HistoryAnalysis:
             with self.model.open('rb') as model_file:
                 actual_sha = hashlib.file_digest(model_file, 'sha256').hexdigest()
             if actual_sha != MODEL_SHA256:
-                raise ProtocolError('The configured model does not match the recorded b18 SHA-256')
-            self._session = self._session_factory(self.binary, CONFIG, self.model)
+                raise ProtocolError('The model SHA-256 differs from the recorded b18 model. Use the model listed in docs/backend-setup.md')
+            options = {}
+            if self.search_threads != DEFAULT_SEARCH_THREADS:
+                options['command'] = [
+                    str(self.binary), 'analysis', '-config', str(CONFIG), '-model', str(self.model),
+                    '-override-config', f'numSearchThreadsPerAnalysisThread={self.search_threads}',
+                ]
+            self._session = self._session_factory(self.binary, CONFIG, self.model, **options)
         return self._session
 
     def _discard_session(self):

@@ -1,15 +1,37 @@
 #!/usr/bin/env python3
 """Build and verify the Android test APK with the official SDK command-line tools."""
 from pathlib import Path
-import subprocess,os,zipfile,json,hashlib,shutil,datetime
+import argparse,subprocess,os,sys,zipfile,json,hashlib,shutil,datetime
 APP=Path(__file__).resolve().parent.parent
 CACHE=Path.home()/'.cache/go-android-sdk'
 BT=Path(os.environ.get('GO_ANDROID_BUILD_TOOLS',str(CACHE/'build-tools_r35_macosx/android-15')))
 JAR=Path(os.environ.get('GO_ANDROID_JAR',str(CACHE/'platform-35_r02/android-35/android.jar')))
 JAVA=Path(os.environ.get('GO_JAVA_BIN','/opt/homebrew/opt/openjdk/bin'))
+parser=argparse.ArgumentParser(description=__doc__,epilog='Set GO_ANDROID_BUILD_TOOLS to build-tools 35.0.0, GO_ANDROID_JAR to platform 35 android.jar, and GO_JAVA_BIN to a JDK bin directory. GO_ANDROID_OUTPUT selects an unused output directory. GO_ANDROID_KEYSTORE reuses a debug signing key for test updates.')
+parser.parse_args()
+def tool_file(path,executable=False):
+ try:return path.is_file() and os.access(path,os.R_OK) and (not executable or os.access(path,os.X_OK))
+ except OSError:return False
+missing=[]
+for name in ('aapt2','zipalign'):
+ if not tool_file(BT/name,True):missing.append(f'Set GO_ANDROID_BUILD_TOOLS to build-tools 35.0.0 with readable executable {name}.')
+for name in ('lib/d8.jar','lib/apksigner.jar'):
+ if not tool_file(BT/name):missing.append(f'Check that GO_ANDROID_BUILD_TOOLS contains readable {name}.')
+if not tool_file(JAR):missing.append('Set GO_ANDROID_JAR to a readable platform 35 android.jar file.')
+for name in ('java','javac','keytool'):
+ if not tool_file(JAVA/name,True):missing.append(f'Set GO_JAVA_BIN to a JDK bin directory with readable executable {name}.')
+if missing:
+ print('Android build prerequisites need attention:\n'+'\n'.join('- '+item for item in missing),file=sys.stderr)
+ raise SystemExit(2)
 stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
 OUTPUT=Path(os.environ.get('GO_ANDROID_OUTPUT',str(APP/'build'/stamp)))
-OUTPUT.mkdir(parents=True,exist_ok=False)
+try:OUTPUT.mkdir(parents=True,exist_ok=False)
+except FileExistsError:
+ print('Output already exists. Set GO_ANDROID_OUTPUT to an unused directory.',file=sys.stderr)
+ raise SystemExit(2)
+except OSError:
+ print('The output directory could not be created. Set GO_ANDROID_OUTPUT to a writable location.',file=sys.stderr)
+ raise SystemExit(2)
 BUILD=OUTPUT/'android';DIST=OUTPUT/'dist';REVIEW=OUTPUT/'review'
 for p in [BUILD,DIST,REVIEW,BUILD/'classes',BUILD/'generated',BUILD/'dex']:p.mkdir(parents=True,exist_ok=True)
 logs=[]

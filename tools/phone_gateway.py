@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Authenticated LAN adapter for the existing loopback Go/KataGo application.
-Default bind is loopback. Use --host 0.0.0.0 explicitly to test from a phone.
-Photo analysis uses the existing loopback service. Saved games use the local b18 model.
+"""Connect the phone app to recognition and KataGo analysis on your computer.
+
+The gateway listens on loopback by default. Use --host 0.0.0.0 to connect a
+phone on your LAN. Photo requests go to the local backend; saved games use
+the configured b18 model. Analysis and recognition requests require a token.
 """
 import argparse,hmac,json,secrets,socket,threading,time
 from pathlib import Path
@@ -11,7 +13,8 @@ from urllib.error import HTTPError,URLError
 from urllib.parse import urlsplit,unquote
 from history_gateway import (
  AnalysisBusy, AnalysisCancelled, DEFAULT_BINARY, DEFAULT_MODEL, EngineRejected,
- HISTORY_BODY_LIMIT, HistoryAnalysis, ProtocolError, RequestConflict,
+ DEFAULT_SEARCH_THREADS, MAX_SEARCH_THREADS, HISTORY_BODY_LIMIT, HistoryAnalysis, ProtocolError,
+ RequestConflict, validate_search_threads,
 )
 from photo_recognition_gateway import recognize_photo, PHOTO_LIMIT
 ASSETS=Path(__file__).resolve().parent.parent/'app/src/main/assets'
@@ -22,10 +25,10 @@ def strict_json(raw):
  def pairs(items):
   d={}
   for k,v in items:
-   if k in d:raise ValueError('Duplicate JSON field')
+   if k in d:raise ValueError('JSON field names must be unique')
    d[k]=v
   return d
- def invalid(s):raise ValueError('Non-finite JSON number')
+ def invalid(s):raise ValueError('Use finite numbers in JSON')
  return json.loads(raw,object_pairs_hook=pairs,parse_constant=invalid)
 
 class Handler(BaseHTTPRequestHandler):
@@ -76,7 +79,7 @@ class Handler(BaseHTTPRequestHandler):
   try:
    size=int(self.headers.get('Content-Length','0'))
    limit={'/analyse':LIMIT,'/analyse-history':HISTORY_BODY_LIMIT,'/analyse-history/cancel':1024}[path]
-   if not 0<size<=limit:return self.send(413,{'error':'Analysis body exceeds limit'})
+   if not 0<size<=limit:return self.send(413,{'error':f'Send an analysis request from 1 through {limit} bytes'})
    if path=='/analyse':
     self.connection.settimeout(8);raw=self.rfile.read(size)
    else:
@@ -94,14 +97,14 @@ class Handler(BaseHTTPRequestHandler):
    request=Request(self.server.backend+'/api/analyse',data=raw,headers={'Content-Type':'application/json'},method='POST')
    with urlopen(request,timeout=40) as r:
     data=r.read(4*1024*1024+1)
-    if len(data)>4*1024*1024:raise ValueError('Engine response exceeds limit')
+    if len(data)>4*1024*1024:raise ValueError('Engine response exceeds 4 MiB')
     strict_json(data);self.send(r.status,data)
   except HTTPError as e:
    data=e.read(16384)
    try:strict_json(data)
    except Exception:data=json.dumps({'error':'Engine HTTP '+str(e.code)}).encode()
    self.send(e.code,data)
-  except (URLError,TimeoutError,socket.timeout,OSError):self.send(502,{'error':'Local KataGo service is unavailable; start run_demo.py on the computer'})
+  except (URLError,TimeoutError,socket.timeout,OSError):self.send(502,{'error':'Local backend is unavailable. Start backend/acquisition/integration_round/local_server.py with the trained-model command in docs/backend-setup.md'})
   except ValueError as e:self.send(502,{'error':str(e)})
   finally:self.server.slots.release()
 
@@ -110,14 +113,14 @@ class Handler(BaseHTTPRequestHandler):
   if not self.server.photo_slot.acquire(False):return self.send(429,{'error':'Automatic recognition is busy'})
   try:
    size=int(self.headers.get('Content-Length','0'))
-   if not 12<=size<=PHOTO_LIMIT:return self.send(413,{'error':'Photo exceeds 8 MiB'})
+   if not 12<=size<=PHOTO_LIMIT:return self.send(413,{'error':'Use a JPEG between 12 bytes and 8 MiB'})
    raw=self.read_history_body(size)
    if len(raw)!=size:raise ValueError('Incomplete original photo')
    result=recognize_photo(self.server.backend,raw,self.headers.get('X-Go-Photo-Id'),self.headers.get('X-Go-Game-Id'),self.headers.get('X-Go-Photo-SHA256'))
    return self.send(200,result)
   except (ValueError,TypeError,UnicodeError,RecursionError) as error:return self.send(422,{'error':str(error)})
   except TimeoutError:return self.send(504,{'error':'Automatic recognition timed out'})
-  except (OSError,URLError):return self.send(502,{'error':'Start the automatic recognition service on the computer'})
+  except (OSError,URLError):return self.send(502,{'error':'Recognition backend is unavailable. Start the local_server.py command in docs/backend-setup.md on the computer'})
   finally:self.server.photo_slot.release()
 
  def handle_history(self,path,body):
@@ -135,7 +138,7 @@ class Handler(BaseHTTPRequestHandler):
   except EngineRejected as e:return self.send(422,{'error':str(e)})
   except TimeoutError as e:return self.send(504,{'error':str(e),'code':'analysis-timed-out'})
   except ProtocolError as e:return self.send(502,{'error':str(e)})
-  except OSError:return self.send(502,{'error':'Unable to run local KataGo history analysis'})
+  except OSError:return self.send(502,{'error':'Cannot run KataGo history analysis. Check --history-binary and --history-model using docs/backend-setup.md'})
   return self.send(200,result)
 
 class GatewayServer(ThreadingHTTPServer):
@@ -163,17 +166,31 @@ def create_server(host='127.0.0.1',port=8766,backend='http://127.0.0.1:8765',tok
   raise
  return server
 
-if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=8766);p.add_argument('--backend',default='http://127.0.0.1:8765');p.add_argument('--token-file',type=Path)
- p.add_argument('--history-binary',type=Path,default=DEFAULT_BINARY)
- p.add_argument('--history-model',type=Path,default=DEFAULT_MODEL)
- a=p.parse_args();token=None
+def search_thread_argument(value):
+ try:return validate_search_threads(int(value))
+ except ValueError as error:
+  raise argparse.ArgumentTypeError(f'search_threads must be an integer from 1 through {MAX_SEARCH_THREADS}') from error
+
+def main(argv=None):
+ p=argparse.ArgumentParser(description=__doc__,epilog='For desktop dependencies and startup commands, see docs/backend-setup.md.')
+ p.add_argument('--host',default='127.0.0.1',help='Gateway bind address (default: %(default)s). Use 0.0.0.0 for a phone on your LAN.')
+ p.add_argument('--port',type=int,default=8766,help='Gateway port (default: %(default)s)')
+ p.add_argument('--backend',default='http://127.0.0.1:8765',help='Local backend base URL on loopback (default: %(default)s)')
+ p.add_argument('--token-file',type=Path,help='Read or create the gateway token file with owner-only permissions')
+ p.add_argument('--history-binary',type=Path,default=DEFAULT_BINARY,help='KataGo executable for saved-game analysis (default: %(default)s)')
+ p.add_argument('--history-model',type=Path,default=DEFAULT_MODEL,help='Pinned b18 model for saved-game analysis; the gateway verifies its SHA-256 (default: %(default)s)')
+ p.add_argument('--history-search-threads',type=search_thread_argument,default=DEFAULT_SEARCH_THREADS,metavar='N',help='Maximum search threads per position, 1 through 4 (default: %(default)s). Each request keeps its limit of 32 visits.')
+ a=p.parse_args(argv);token=None
  if a.token_file and a.token_file.exists():token=a.token_file.read_text().strip()
- s=create_server(a.host,a.port,a.backend,token,history=HistoryAnalysis(a.history_binary,a.history_model))
+ s=create_server(a.host,a.port,a.backend,token,history=HistoryAnalysis(a.history_binary,a.history_model,search_threads=a.history_search_threads))
  if a.token_file:
   a.token_file.parent.mkdir(parents=True,exist_ok=True);a.token_file.write_text(s.token);a.token_file.chmod(0o600)
  print(f'Gateway listening on {a.host}:{s.server_port}. Backend: {s.backend}',flush=True)
+ print(f'History search thread limit: {a.history_search_threads}. Visit limit: 32.',flush=True)
  print('Token is stored in '+str(a.token_file) if a.token_file else 'Gateway token: '+s.token,flush=True)
  try:s.serve_forever()
  except KeyboardInterrupt:pass
  finally:s.server_close()
+
+if __name__=='__main__':
+ main()
