@@ -12,7 +12,7 @@ Earlier mechanical work includes editable mounts and enclosures, manufacturing e
 
 ## Responsibilities
 
-The student project lead defined use and appearance requirements, made scope and priority decisions, and organised AI-assisted implementation and cross-review. AI assisted CAD modelling, code generation and recorded checks. The camera hardware member supplied the current electronics and firmware plan. Interface questions and physical test requirements have been documented for coordination.
+The student project lead is responsible for needs discovery, the engineering workflow, interaction requirements, technical choices and checking improvements. AI helps with CAD modelling, writing and checking code, and recording checks. The camera hardware member supplied the current electronics and firmware plan. Interface questions and physical test requirements have been documented for coordination.
 
 ## Hardware source references
 

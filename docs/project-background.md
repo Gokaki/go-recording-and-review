@@ -19,6 +19,6 @@ These responses came from a small convenience sample. The contrast between ratin
 
 ## What feedback changed
 
-The lead narrowed the first app to Start/End, automatic recording, replay and per-position feedback, and requested automatic board-corner detection. Later player comments about faint colours, small candidate labels and hard-to-follow continuations led to larger A/B/C markers, numbered variations, selectable themes and more visible win-rate points.
+The lead is responsible for identifying needs, defining the engineering workflow, designing the interaction and checking improvements. The lead narrowed the first app to Start/End, automatic recording, replay and per-position feedback, and requested automatic board-corner detection. Later player comments about faint colours, small candidate labels and hard-to-follow continuations led to larger A/B/C markers, numbered variations, selectable themes and more visible win-rate points.
 
 The team has demonstrated the software with controlled JPEG sequences and real desktop KataGo analysis on an Android emulator. The portable camera still needs assembly and integration with a physical phone. The next trial will check frame freshness, framing, hands and captures through a complete game, alongside the practical setup and carrying questions. [Contributions](contributions.md) identifies the lead, teammates, AI assistance and upstream components.
