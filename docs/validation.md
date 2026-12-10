@@ -12,13 +12,21 @@ The source edition was checked on the preparation Mac with Node.js v24.22.3, Pyt
 | Gateway protocol tests | 18 Python tests passed, using real loopback HTTP and a controlled Python engine process. They cover validation, cancellation, incomplete bodies, route/authentication checks and browser request projection. |
 | Android compilation and signing | Resource compilation, Java compilation, DEX generation, alignment and signature verification passed for an isolated debug build. This source-edition APK was not installed. |
 
-`VALIDATION.json` records the final commands, versions, exit status and build identity. Generated logs and APKs are local build output and are excluded from the candidate's selected-source manifest.
+`VALIDATION.json` records the commands, versions and build identity. Generated logs and APKs are local build output and are excluded from the source manifest.
 
 ## Usage checks on 8 December 2026
 
 The combined Python suite passed 64 tests. It checks offline prerequisite discovery, generated JPEGs, build startup, request validation, search-thread forwarding, cancellation and setup advice. The fixtures use package stubs, loopback HTTP and a controlled Python child process. The run used Python 3.15 with Pillow; the backend's recorded Python environment remains as described in [desktop setup](backend-setup.md).
 
 The 33 JavaScript tests and retained-reply validation passed again, and the standalone recording example passed its 7 tests. Android source and assets remained unchanged during these usage improvements. Build checks exercised help, missing tools and output preservation; the earlier compilation result above belongs to the previous source check.
+
+## Repository checks on 10 December 2026
+
+From the release checkout, 71 Python tests, 33 JavaScript tests, retained-reply validation and the 7-test recording example passed. The added gateway checks cover invalid ports and backend URLs, unreadable or invalid token files, bind/save failures and non-ASCII authentication headers. All 15 application modules passed Node's syntax check. The Python fixtures used Python 3.15 with Pillow, loopback HTTP and a controlled engine process; full backend setup still uses the supported environment in the desktop guide.
+
+Android source and assets are unchanged from the previous edition. This review ran no new inference, APK build or device trial. The preview remains the earlier emulator screenshot.
+
+Source review also found that exhausting a game's photo allowance can produce the camera/computer connection warning. Distinguishing that capacity error in the app and checking the pause/recovery message on a device remain follow-up work.
 
 ## Existing application evidence
 

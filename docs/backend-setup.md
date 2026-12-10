@@ -1,6 +1,6 @@
 # Desktop backend setup
 
-The phone stores photographs and game history. A separate computer recognises the board and runs KataGo. Use Python 3.11–3.13 in a virtual environment; the recorded dependency set was originally used with Python 3.12.
+The phone stores photographs and game history. A separate computer recognises the board and runs KataGo. Use Python 3.11–3.13 in a virtual environment; the recorded dependency set was originally used with Python 3.12. Run the commands in this guide from the repository root.
 
 ```sh
 python3.12 -m venv .venv
@@ -31,7 +31,7 @@ Run the checker with the Python interpreter that will start the services:
 .venv/bin/python -B tools/check_setup.py
 ```
 
-It reports installed package metadata, module files, adapters, model files and the history executable. Add `--verify-hashes` to compare local model identities, or `--json` for script-readable output. Pass the same custom `--history-binary` and `--history-model` values to the checker and gateway. Recognition weights use the locations listed above.
+It reports installed package metadata, module files, adapters, model files and the history executable. Add `--verify-hashes` to compare local model identities, or `--json` for script-readable output. Exit status 0 means the local checks passed; 1 means prerequisites need attention; 2 means invalid arguments. Pass the same custom `--history-binary` and `--history-model` values to the checker and gateway, and use those paths as `--binary` and `--model` on the recognition server. Recognition weights use the locations listed above.
 
 The inspection runs offline and leaves the environment unchanged. After fixing missing prerequisites, start the services to check native libraries, model loading and the selected provider. Use an interpreter supported by the recorded dependencies.
 
@@ -62,7 +62,9 @@ With no token file, the gateway prints a newly generated token. With `--token-fi
 
 ## Connect the phone
 
-Enter a complete-JPEG camera URL, the computer gateway's base URL and its token in the app. A physical phone uses the computer's LAN address with port 8766. Android Emulator normally uses `http://10.0.2.2:8766`. `127.0.0.1` on a phone refers to the phone itself. Keep these HTTP services on a trusted local network and the recognition service on loopback.
+On first use, choose Start game to open Connect devices. Enter the camera's direct JPEG snapshot URL in Camera address, the computer gateway's base URL in Computer address and the gateway token in Connection password. A physical phone uses the computer's LAN address with port 8766. Android Emulator normally uses `http://10.0.2.2:8766`. `127.0.0.1` on a phone refers to the phone itself. The native app accepts local-network addresses and disables redirects, so use addresses that lead directly to each service. Keep these HTTP services on a trusted local network and the recognition service on loopback.
+
+Choose Connect and start and keep the app in the foreground while recording. Switching away pauses acquisition; return to the app and choose Resume recording. See [camera integration](camera-interface.md) for the snapshot response requirements.
 
 The gateway's `/health` response checks that the gateway process is reachable. Then confirm recognition and history analysis through a controlled app trial. The recognition weights load on demand, so the first image request may include model-loading time. Check a saved JPEG with [input checks](input-checks.md), and use [troubleshooting](troubleshooting.md) for missing prerequisites or interrupted recording.
 

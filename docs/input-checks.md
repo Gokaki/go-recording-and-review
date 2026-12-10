@@ -12,7 +12,7 @@ The command reads one local file, decodes its pixels and prints its dimensions a
 
 Add `--json` for script-readable output, including the original SHA-256. Exit status 0 means file checks passed; 1 indicates a file or decoding prerequisite to fix; 2 indicates an argument error. JSON output omits the source path and private EXIF fields.
 
-For an EXIF rotation or mirror warning, compare the displayed image, native saved dimensions and returned corners during the integration trial. All must use the same orientation. A renamed PNG, an HTML page or a truncated response needs to be replaced by a complete JPEG snapshot from the configured camera.
+For an EXIF rotation or mirror warning, compare the displayed image, native saved dimensions and returned corners during the integration trial. All must use the same orientation. Configure the camera to return upright pixels with EXIF orientation absent or set to 1 to keep the saved dimensions and recognition coordinates consistent. A renamed PNG, an HTML page or a truncated response needs to be replaced by a complete JPEG snapshot from the configured camera.
 
 After checking the file, inspect the whole physical 19-line board, including every outer intersection. Check that stones are distinguishable and that focus, glare, hands and perspective leave the grid visible. Test a complete board view before recording: partial-board close-ups can still confuse the automatic recognizer.
 

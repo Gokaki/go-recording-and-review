@@ -23,7 +23,7 @@ This repository is an English source edition derived from those Android inputs a
 - Add project, configuration and validation documents.
 - Keep the upstream hand-model README text and redirect its relative references to the pinned upstream tree. Example media are linked rather than copied.
 
-The selected-source hashes are recorded in `SOURCE_MANIFEST.json`. Original paths and intermediate versions remain in local review material.
+The current source hashes are recorded in `SOURCE_MANIFEST.json`. The Git history preserves earlier published versions.
 
 ## Source selection
 

@@ -20,9 +20,9 @@ python3 tools/build_android.py
 
 Use `python3 tools/build_android.py --help` to inspect the required environment variables. Missing tools are reported before a build directory is created.
 
-The script creates a new time-stamped directory under `build/`, compiles resources and Java, creates DEX, aligns the APK, signs it and verifies the signature. It records command output and the APK SHA-256 in that directory's `review/`. A different unused output directory can be selected with `GO_ANDROID_OUTPUT`.
+The script creates a new time-stamped directory under `build/`, compiles resources and Java, creates DEX, aligns the APK, signs it and verifies the signature. Inside that directory, the APK is `dist/GoRecord-0.1.0-debug.apk`; `review/Android_Build_Log.json` records command output and `review/Android_Build_Result.json` records the APK SHA-256, signature verification and manifest details. Set `GO_ANDROID_OUTPUT` to choose a different unused output directory; an existing directory is rejected.
 
-Each default build creates its own debug key. For repeated updates of a dedicated test installation, set `GO_ANDROID_KEYSTORE` to the same existing debug keystore. Android requires matching signatures for an update; a differently signed APK needs a separate test installation. Keep signing keys outside version control. The package name is `org.gorecord.prototype`.
+Each default build creates its own debug key. For repeated updates of a dedicated test installation, set `GO_ANDROID_KEYSTORE` to the same keystore path. The script creates a key if that file is absent; its parent directory must exist. It uses alias `androiddebugkey` and `android` for both the store and key passwords. Android requires matching signatures for an update. Use another test device for a differently signed build to preserve the existing installation and its saved records. Keep signing keys outside version control. The package name is `org.gorecord.prototype`.
 
 The manifest uses minimum API 26 and target API 35. Check that the target phone's WebView supports the JavaScript and module-Worker APIs used by the app, then run the recording trial on that device.
 
