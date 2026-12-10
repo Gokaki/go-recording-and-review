@@ -6,7 +6,9 @@ The project began with requests relayed by a teammate from a Go club: save recor
 
 ## My role
 
-I am responsible for identifying needs, defining the engineering workflow, designing the interaction and making technical decisions. I compared existing products, organised the questionnaire, narrowed the first app to automatic recording and per-move review, and turned player feedback into interface changes. I requested and reviewed a four-move demonstration with real KataGo feedback inside the app, then directed improvements. AI assistants help me write and check code and work more efficiently. Teammates contribute Go-playing experience and the camera electronics plan.
+I planned how board photographs, recognised positions, saved moves and analysis would fit together. To reduce interruptions during play, I narrowed the first app to Start/End, automatic recording and replay, with automatic board-corner detection. For review, I chose larger A/B/C markers, numbered continuations and a win-rate graph with visible points. I also compared existing products, organised the questionnaire and compared camera procurement options.
+
+I asked for four played moves, each receiving real KataGo feedback through the app, and reviewed the demonstration before directing further changes. AI helps me write and check code and run checks. Teammates contribute Go-playing experience and the camera electronics plan.
 
 The [project decisions and contributions](docs/contributions.md) explain how I approached setup effort, readable analysis, supplier choices and testing. The [questionnaire findings](docs/project-background.md) guide the next interviews and hardware trial.
 
