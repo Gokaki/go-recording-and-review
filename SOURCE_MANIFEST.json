@@ -13,18 +13,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 4976,
-      "sha256": "4af449c91f67322b3351d2ea5988ebe0e53dbb5976ae53214b57661ac2aa05f0"
+      "bytes": 5714,
+      "sha256": "8d4b7c6495f7dc2d44a2f8675fa015cee5fa64afd46d8067a6ba13cc1addba6b"
     },
     {
       "path": "THIRD_PARTY.md",
-      "bytes": 2237,
-      "sha256": "acb2147cd5bd44fbee32214b23b46d03e2e32606cc213db90f209ce22cec1657"
+      "bytes": 2884,
+      "sha256": "73f89e4a414568fca0979cb01d71ed2fcaaa4f678e8e7f0f467eff1ec65b8c10"
     },
     {
       "path": "VALIDATION.json",
-      "bytes": 6227,
-      "sha256": "e4ae3fb4306fdca06fda50d4a4af13b9a1c1db3baed6a003019cc4ae9b6cd0e8"
+      "bytes": 7191,
+      "sha256": "47aa7ee7aa154e63ea5a45261a6315c45632c47e881c7806c29fa83e93b68b5a"
     },
     {
       "path": "app/src/main/AndroidManifest.xml",
@@ -409,23 +409,23 @@
     },
     {
       "path": "docs/backend-setup.md",
-      "bytes": 7131,
-      "sha256": "6c942b592064533300ada0dcc2061d525972c6e0f942f68f53ffc941142efa42"
+      "bytes": 7869,
+      "sha256": "f05720e8a6688a91ba7b61b151d4960360d1fc65d6458ee49ab3fb5a16c14ffe"
     },
     {
       "path": "docs/build-android.md",
-      "bytes": 2039,
-      "sha256": "65121c6004a4d9501374cf683beec59ea8d9d13554d3b66859e3b8d70804cc85"
+      "bytes": 2432,
+      "sha256": "ba3a73e4188b7210b50fb5830fe00842995f742904e8c3f020d9b3c476b3a8fc"
     },
     {
       "path": "docs/camera-interface.md",
-      "bytes": 3250,
-      "sha256": "97b0cdcd3e2f6fccf8caecb923370439de1b0530ea7882e6584a54b03c3c50a9"
+      "bytes": 3738,
+      "sha256": "01aba20e415f3dc37f0d23ceb4f7b41079415d0ac5fae4c7efc35d210366ddec"
     },
     {
       "path": "docs/contributions.md",
-      "bytes": 2332,
-      "sha256": "cf1a795502c04b7afe3a9a07598864f6227c26d666491b0c08802cccc188d445"
+      "bytes": 2570,
+      "sha256": "0430c5d2a99423688bb36b766015b99e84c79e8f3ea64886a702719ad17fe1e3"
     },
     {
       "path": "docs/hardware.md",
@@ -434,23 +434,28 @@
     },
     {
       "path": "docs/input-checks.md",
-      "bytes": 1806,
-      "sha256": "6fb4cef8c86f08fd4dc637a52c165f229d6b6270bf671d6fb6a1205494e04577"
+      "bytes": 1962,
+      "sha256": "f553102580cde61c41879bcd200dfb513bce3ec2a9ac3bb601567b00d556c5c8"
+    },
+    {
+      "path": "docs/project-background.md",
+      "bytes": 3725,
+      "sha256": "914417471917244cab2d33912a64cbe8dcc547d6358455121ad7c2a41379c6db"
     },
     {
       "path": "docs/source-edition.md",
-      "bytes": 3248,
-      "sha256": "ba20ed7265d444ae5533d69d4f9a8a4a69fe01ae22b6ed7f0a3217079d7204ba"
+      "bytes": 3227,
+      "sha256": "ade99b748dec6ed4f429012d0a805cd32c92f60f19f07a6dbab50c4816db7f0f"
     },
     {
       "path": "docs/troubleshooting.md",
-      "bytes": 3853,
-      "sha256": "32858263c178b30f53b517a73794ebc40d2be2e89184f4e1b83dab5616b20c29"
+      "bytes": 4157,
+      "sha256": "9a3dea6625558dc2ce0cb631f731787994283fad587147949d7aaf98e49d1230"
     },
     {
       "path": "docs/validation.md",
-      "bytes": 3931,
-      "sha256": "b4795749a61ba99c9fa636e9d58dd17fb7c29741423983122a362edb1d1ed09f"
+      "bytes": 4873,
+      "sha256": "c9d9ce21518d39e86043d2e6d6c1f7923bd8bd98eea9978e71065d002e4d9d60"
     },
     {
       "path": "examples/recording-logic/README.md",
@@ -571,6 +576,11 @@
       "modified_from_original": false
     },
     {
+      "path": "tests/test_gateway_startup.py",
+      "bytes": 5754,
+      "sha256": "dba497bcfba2cd2babfc9f1f351af94da07017961e83ea1d0b673774de562298"
+    },
+    {
       "path": "tests/test_history_gateway.py",
       "bytes": 14546,
       "sha256": "ed2187e06740fb182ffbcb73dd9adee6e206a174264881b5d642756dbfdbb3e8",
@@ -648,8 +658,8 @@
     },
     {
       "path": "tools/phone_gateway.py",
-      "bytes": 11258,
-      "sha256": "9f1a3561b612e6dd7ae97620f1c0046095ff23041841814dde197e9af72c435e",
+      "bytes": 12266,
+      "sha256": "8af3a5e0653581694c84ad79a02c37e36f44bf01597c82778a8220807c19d9f6",
       "original_source_sha256": "6abc2c96ca15384bc1cc214960a0dcd0f9328e36958134e6dc8f9e74418bd249",
       "modified_from_original": true
     },
@@ -666,7 +676,8 @@
       "sha256": "b3ca0e6fd9a8bce8d68952cf70f1bbc5bb09e77a11722a291675f7a81a309e1b"
     }
   ],
-  "packaging_updated_date": "2026-12-08",
-  "updated_utc": "2026-12-08T10:32:37.509248+00:00",
-  "usage_changes": "Offline prerequisite and JPEG checks, build preflight, bounded history search threads and revised English guidance."
+  "packaging_updated_date": "2026-12-10",
+  "updated_utc": "2026-12-10T08:04:28.130117+00:00",
+  "usage_changes": "Offline prerequisite and JPEG checks, build preflight, bounded history search threads and revised English guidance.",
+  "repository_review": "Project background and contribution facts, executable setup instructions, gateway configuration diagnostics and English paragraph review."
 }

@@ -144,5 +144,31 @@
       "passed": 7
     },
     "scope": "Offline setup/photo checks, Android build preflight, gateway resource settings and English guidance; no new engine inference or installed APK run."
+  },
+  "repository_review_20261210": {
+    "checked_utc": "2026-12-10T08:03:25.744792+00:00",
+    "python_unittests": {
+      "command": "python -B -m unittest discover -s tests -p 'test_*.py' -v",
+      "passed": 71,
+      "python_version": "Python 3.15.2",
+      "scope": "Generated JPEGs, package stubs, loopback HTTP, controlled engine child, configuration failures and token handling."
+    },
+    "javascript_tests": {
+      "command": "node tools/run_js_tests.mjs",
+      "passed": 33,
+      "retained_history_reply_validation": "passed"
+    },
+    "example_tests": {
+      "cwd": "examples/recording-logic",
+      "command": "node --test tests/minimal_recorder.test.mjs",
+      "passed": 7
+    },
+    "node_version": "v24.22.3",
+    "android_sources_changed": false,
+    "application_module_syntax": {
+      "checked": 15,
+      "failed": 0
+    },
+    "scope": "Public release checkout; no new model inference, Android build, installation or camera trial."
   }
 }

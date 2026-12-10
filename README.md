@@ -2,6 +2,8 @@
 
 An Android prototype that turns successive photographs of a Go board into a saved game for replay and KataGo review. The phone stores original images and game history; a separate computer recognises the board and runs KataGo.
 
+The project began with requests relayed by a teammate from a Go club: save records of games played on physical boards, correct those records and return to particular moves afterwards. We are comparing existing recording methods and planning a portable-camera trial with an ordinary board. The app provides the recording and review workflow for that trial.
+
 <img src="docs/assets/app-preview.png" width="300" alt="Android emulator showing a saved four-move game and a numbered KataGo continuation">
 
 The demonstrated game has four played moves. The numbered stones show a suggested continuation. Controlled JPEG sequences have exercised capture, recognition, recording and analysis together on an Android emulator. The next integration trial connects the proposed portable camera and a physical phone.
@@ -51,10 +53,12 @@ Each recognition reply identifies its original image and game. The recorder wait
 
 ## Development and next trials
 
-The project is investigating whether players want a portable camera that records games on ordinary boards while leaving their phone available. Customer interviews and questionnaire collection continue alongside prototyping.
+The project is investigating who would benefit from carrying a separate camera and using their phone for other tasks during play. The current prototype uses the phone's foreground app for capture and recording; phone use during a real game is part of the next trial.
+
+By 9 December 2026, we had reviewed six questionnaire responses. Respondents requested easier sharing and review, and some gave the external-camera concept higher suitability ratings than a phone camera. None chose it as their preferred method under the displayed equipment and fee conditions. [Project background](docs/project-background.md) describes the findings, existing alternatives and follow-up questions.
 
 The project lead defined the workflow, compared alternatives, coordinated teammates and AI-assisted development, and reviewed demonstrations and player feedback. A teammate proposed the camera electronics and firmware. AI assistants produced substantial implementation and test code; KataGo, Moku and the other upstream components retain their authorship. [Contributions](docs/contributions.md) describes the decisions and responsibilities.
 
 The English source edition compiles and its selected tests pass. The [validation record](docs/validation.md) covers those checks and the earlier emulator demonstration. Physical-camera integration and a complete game on the target phone remain the next trials. The current screen has no pass control; an unchanged photograph cannot identify a pass.
 
-Model weights are supplied separately. Keep credentials, private photographs and hardware drawings outside the repository. Review [third-party terms](THIRD_PARTY.md) before distributing a combined package. [Source edition](docs/source-edition.md) records the packaging changes and demonstrated APK identity.
+Model weights are supplied separately. See [third-party terms](THIRD_PARTY.md) for component notices and distribution questions. [Source edition](docs/source-edition.md) records the packaging changes and demonstrated APK identity.
