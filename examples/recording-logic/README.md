@@ -28,4 +28,4 @@ The [full repository](../../README.md) contains the Android and desktop services
 
 ## Contributions
 
-The project lead defined requirements and scope, compared approaches, coordinated teammates and AI-assisted implementation, and reviewed results. A teammate proposed the camera hardware. AI assistants implemented and checked the selected code. The full prototype uses upstream [Moku](https://github.com/kaya-go/moku) and [KataGo](https://github.com/lightvector/KataGo) models. See [component terms](../../THIRD_PARTY.md) before distribution.
+The project lead is responsible for identifying needs, the engineering workflow, interaction design, technical decisions and checking improvements. The lead also compares approaches and coordinates the team. AI assistants help write and check code and improve development efficiency. A teammate proposed the camera hardware. The full prototype uses upstream [Moku](https://github.com/kaya-go/moku) and [KataGo](https://github.com/lightvector/KataGo) models. See [component terms](../../THIRD_PARTY.md) before distribution.
