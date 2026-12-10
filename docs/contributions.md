@@ -33,7 +33,7 @@ The screens are retained emulator captures from the demonstrated app. They show 
 
 ## Checking the connected workflow
 
-I requested a demonstration of at least four played moves, with each move receiving actual KataGo feedback through the app. I reviewed the displayed results and requested further changes to the presentation. I set the demonstration requirements and reviewed the results. AI assistants helped write and run the checks, retaining requests, replies, original-image identities and saved-game comparisons.
+I requested a demonstration of at least four played moves, with each move receiving actual KataGo feedback through the app. I reviewed the displayed results and requested further changes to the presentation. AI assistants helped write and run the checks, retaining requests, replies, original-image identities and saved-game comparisons.
 
 The [validation record](validation.md) distinguishes the earlier emulator workflow from source compilation, constructed-state tests and retained engine replies. The public [reply-validation check](../tests/history_response.mjs) exercises accepted and altered replies without loading a model. The software keeps the selected review position when a new move arrives and associates analysis with its game and move history.
 
