@@ -44,7 +44,8 @@ class Handler(BaseHTTPRequestHandler):
   except (BrokenPipeError, ConnectionResetError, TimeoutError):
    self.close_connection=True
  def auth(self):
-  return hmac.compare_digest(self.headers.get('Authorization',''),'Bearer '+self.server.token)
+  authorization=self.headers.get('Authorization','')
+  return authorization.isascii() and hmac.compare_digest(authorization,'Bearer '+self.server.token)
  def read_history_body(self,size):
   deadline=time.monotonic()+HISTORY_BODY_TIMEOUT
   data=bytearray()
@@ -147,11 +148,20 @@ class GatewayServer(ThreadingHTTPServer):
   finally:self.history.close()
 
 def create_server(host='127.0.0.1',port=8766,backend='http://127.0.0.1:8765',token=None,*,history=None):
- u=urlsplit(backend)
- if u.scheme!='http' or u.hostname not in {'127.0.0.1','localhost','::1'} or u.path not in {'','/'} or u.query or u.fragment or u.username:
-  raise ValueError('Engine backend must be a loopback HTTP base URL')
- token=token or secrets.token_urlsafe(24)
- if not 12<=len(token)<=256 or any(c in token for c in '\r\n'):raise ValueError('Token must be 12–256 characters')
+ try:
+  u=urlsplit(backend)
+  valid_backend=(u.scheme=='http' and u.hostname in {'127.0.0.1','localhost','::1'}
+                 and u.path in {'','/'} and not u.query and not u.fragment
+                 and u.username is None and (u.port is None or 1<=u.port<=65535))
+ except ValueError:
+  valid_backend=False
+ if not valid_backend:
+  raise ValueError('Set --backend to a loopback HTTP base URL, such as http://127.0.0.1:8765')
+ if type(port) is not int or not 0<=port<=65535:
+  raise ValueError('Set --port to an integer from 0 through 65535')
+ token=secrets.token_urlsafe(24) if token is None else token
+ if not isinstance(token,str) or not 12<=len(token)<=256 or any(not 33<=ord(c)<=126 for c in token):
+  raise ValueError('Use a gateway token with 12–256 printable ASCII characters and no spaces')
  server=GatewayServer((host,port),Handler,bind_and_activate=False)
  server.backend=backend.rstrip('/')
  server.token=token
@@ -174,17 +184,29 @@ def search_thread_argument(value):
 def main(argv=None):
  p=argparse.ArgumentParser(description=__doc__,epilog='For desktop dependencies and startup commands, see docs/backend-setup.md.')
  p.add_argument('--host',default='127.0.0.1',help='Gateway bind address (default: %(default)s). Use 0.0.0.0 for a phone on your LAN.')
- p.add_argument('--port',type=int,default=8766,help='Gateway port (default: %(default)s)')
+ p.add_argument('--port',type=int,default=8766,help='Gateway port, 1 through 65535; 0 selects a free port (default: %(default)s)')
  p.add_argument('--backend',default='http://127.0.0.1:8765',help='Local backend base URL on loopback (default: %(default)s)')
- p.add_argument('--token-file',type=Path,help='Read or create the gateway token file with owner-only permissions')
+ p.add_argument('--token-file',type=Path,help='Read or create an owner-only file containing a 12–256 character ASCII token without spaces')
  p.add_argument('--history-binary',type=Path,default=DEFAULT_BINARY,help='KataGo executable for saved-game analysis (default: %(default)s)')
  p.add_argument('--history-model',type=Path,default=DEFAULT_MODEL,help='Pinned b18 model for saved-game analysis; the gateway verifies its SHA-256 (default: %(default)s)')
  p.add_argument('--history-search-threads',type=search_thread_argument,default=DEFAULT_SEARCH_THREADS,metavar='N',help='Maximum search threads per position, 1 through 4 (default: %(default)s). Each request keeps its limit of 32 visits.')
  a=p.parse_args(argv);token=None
- if a.token_file and a.token_file.exists():token=a.token_file.read_text().strip()
- s=create_server(a.host,a.port,a.backend,token,history=HistoryAnalysis(a.history_binary,a.history_model,search_threads=a.history_search_threads))
- if a.token_file:
-  a.token_file.parent.mkdir(parents=True,exist_ok=True);a.token_file.write_text(s.token);a.token_file.chmod(0o600)
+ try:
+  if a.token_file and a.token_file.exists():token=a.token_file.read_text(encoding='utf-8').strip()
+ except (OSError,UnicodeError):
+  p.error('Cannot read --token-file. Choose a readable UTF-8 text file containing the gateway token.')
+ try:
+  s=create_server(a.host,a.port,a.backend,token,history=HistoryAnalysis(a.history_binary,a.history_model,search_threads=a.history_search_threads))
+ except ValueError as error:
+  p.error(str(error))
+ except OSError:
+  p.error('Cannot bind the gateway. Check --host and choose an available --port.')
+ try:
+  if a.token_file:
+   a.token_file.parent.mkdir(parents=True,exist_ok=True);a.token_file.write_text(s.token,encoding='utf-8');a.token_file.chmod(0o600)
+ except OSError:
+  s.server_close()
+  p.error('Cannot save --token-file. Choose a writable file with owner-only permissions.')
  print(f'Gateway listening on {a.host}:{s.server_port}. Backend: {s.backend}',flush=True)
  print(f'History search thread limit: {a.history_search_threads}. Visit limit: 32.',flush=True)
  print('Token is stored in '+str(a.token_file) if a.token_file else 'Gateway token: '+s.token,flush=True)
