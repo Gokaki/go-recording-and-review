@@ -13,8 +13,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5714,
-      "sha256": "8d4b7c6495f7dc2d44a2f8675fa015cee5fa64afd46d8067a6ba13cc1addba6b"
+      "bytes": 6234,
+      "sha256": "8f0949dd27db04bc84d97b7075ff86edb430cf8f497bbe91bb2e91c6644e6fb4"
     },
     {
       "path": "THIRD_PARTY.md",
@@ -408,6 +408,11 @@
       "sha256": "34e459dd5ebc73b5f268cfe1d0e9bcb43f49cce589b56e482e35c6abb85910fa"
     },
     {
+      "path": "docs/assets/saved-game.png",
+      "bytes": 287421,
+      "sha256": "50025af161a76da34528278d899761e77cf5dc3a76a9685f4343523fd1598a6f"
+    },
+    {
       "path": "docs/backend-setup.md",
       "bytes": 7869,
       "sha256": "f05720e8a6688a91ba7b61b151d4960360d1fc65d6458ee49ab3fb5a16c14ffe"
@@ -424,8 +429,8 @@
     },
     {
       "path": "docs/contributions.md",
-      "bytes": 2570,
-      "sha256": "0430c5d2a99423688bb36b766015b99e84c79e8f3ea64886a702719ad17fe1e3"
+      "bytes": 6887,
+      "sha256": "2e1908f163060f450584fe62e0fc5bcaeadf7c0d6da7c4f82cddefd6f393078c"
     },
     {
       "path": "docs/hardware.md",
@@ -679,5 +684,6 @@
   "packaging_updated_date": "2026-12-10",
   "updated_utc": "2026-12-10T08:04:28.130117+00:00",
   "usage_changes": "Offline prerequisite and JPEG checks, build preflight, bounded history search threads and revised English guidance.",
-  "repository_review": "Project background and contribution facts, executable setup instructions, gateway configuration diagnostics and English paragraph review."
+  "repository_review": "Project background and contribution facts, executable setup instructions, gateway configuration diagnostics and English paragraph review.",
+  "last_reviewed_utc": "2026-12-10T08:31:47.683281+00:00"
 }

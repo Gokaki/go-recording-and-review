@@ -2,11 +2,28 @@
 
 An Android prototype that turns successive photographs of a Go board into a saved game for replay and KataGo review. The phone stores original images and game history; a separate computer recognises the board and runs KataGo.
 
-The project began with requests relayed by a teammate from a Go club: save records of games played on physical boards, correct those records and return to particular moves afterwards. We are comparing existing recording methods and planning a portable-camera trial with an ordinary board. The app provides the recording and review workflow for that trial.
+The project began with requests relayed by a teammate from a Go club: save records of games played on physical boards, correct those records and return to particular moves afterwards. We are comparing existing recording methods and preparing a portable-camera trial with an ordinary board.
 
-<img src="docs/assets/app-preview.png" width="300" alt="Android emulator showing a saved four-move game and a numbered KataGo continuation">
+## My role
 
-The demonstrated game has four played moves. The numbered stones show a suggested continuation. Controlled JPEG sequences have exercised capture, recognition, recording and analysis together on an Android emulator. The next integration trial connects the proposed portable camera and a physical phone.
+I lead requirements, customer research and prototype coordination. I compared existing products, organised the questionnaire, narrowed the first app to automatic recording and per-move review, and turned player feedback into interface changes. I requested and reviewed a four-move demonstration with real KataGo feedback inside the app. Teammates contribute Go-playing experience and the camera electronics plan; AI assistants wrote substantial implementation and test code.
+
+The [project decisions and contributions](docs/contributions.md) explain how I approached setup effort, readable analysis, supplier choices and testing. The [questionnaire findings](docs/project-background.md) guide the next interviews and hardware trial.
+
+<p><img src="docs/assets/saved-game.png" width="300" alt="Wood theme: four saved moves, A/B/C suggestions and per-move win-rate points"> <img src="docs/assets/app-preview.png" width="300" alt="Blue theme: numbered KataGo continuation and Back to game control"></p>
+
+These emulator screens show the same saved four-move game: the wood theme displays the recorded position and candidates; the blue theme displays a proposed continuation. Controlled JPEG sequences have exercised capture, recognition, recording and real desktop KataGo analysis together. Connecting the portable camera and a physical phone is the next integration trial.
+
+## Interaction choices
+
+| Player task or feedback | Choice in the prototype |
+| --- | --- |
+| Record a physical game with few interruptions | Start/End controls, automatic board-corner detection and stable-move recording after the initial device connection. |
+| Understand where a suggestion leads | Larger A/B/C markers; selecting a candidate shows numbered moves, with Back to game to return to the recorded position. |
+| See how the evaluation changes | A point for each completed analysis, a ring on the selected move and a lighter connecting line; missing results leave gaps. |
+| Review an earlier position while recording continues | Incoming moves preserve the selected review position. |
+
+These choices are implemented; ease of use through a complete physical game still needs a target-phone trial. The [design discussion](docs/contributions.md#making-analysis-easier-to-read) links the visible controls to their source and checks.
 
 ## Try the recording logic
 
@@ -24,30 +41,13 @@ Follow [desktop setup](docs/backend-setup.md) to install the Python dependencies
 
 Build a test app with the [Android instructions](docs/build-android.md). In its connection settings, enter the complete-JPEG camera address, computer gateway address and connection token. Use [camera integration](docs/camera-interface.md) to check the actual firmware, framing and frame timing. The [photo checker](docs/input-checks.md) inspects a saved JPEG; [troubleshooting](docs/troubleshooting.md) covers startup failures and paused recordings.
 
-## Record and review
+## Review a saved game
 
-| Action | Result |
-| --- | --- |
-| Start a game | The phone receives and saves complete JPEGs. The computer finds board corners and recognises stones. |
-| Play a move | Stable observations of a legal new position add a move to the saved history. An unchanged board leaves the move count unchanged. |
-| Select an earlier move | The board and its saved analysis appear together. Incoming moves preserve the position being reviewed. |
-| Select A, B or C | Numbered stones show KataGo's proposed continuation. The recorded game stays available through Back to game. |
-| End or reopen a game | The saved game and analysis remain available. An interrupted recording reopens paused. |
+End a game to keep its history and analysis for replay. Reopening an interrupted recording preserves the game in a paused state.
 
 The screen displays score lead, Black's win-rate history, candidate moves and changes from the preceding position. It supports wood, blue, plum and ivory themes. This repository contains the English source edition; the demonstrated app also supports Chinese and Japanese.
 
 ## How a photograph becomes a move
-
-```mermaid
-flowchart LR
-  C[Camera JPEG] --> P[Phone: save original]
-  P --> R[Computer: corners and stones]
-  R --> L[App: confirm legal position]
-  L --> S[Native SQLite: game and observations]
-  L --> K[Computer: KataGo history analysis]
-  K --> V[App: replay, variations and trend]
-  V --> S
-```
 
 Each recognition reply identifies its original image and game. The recorder waits for stable legal positions, including the removal of captured stones, and preserves unclear intersections. Analysis results are associated with the relevant game history, so a late reply cannot replace another position's feedback. See [architecture](docs/architecture.md) for source entry points and storage details.
 
@@ -56,8 +56,6 @@ Each recognition reply identifies its original image and game. The recorder wait
 The project is investigating who would benefit from carrying a separate camera and using their phone for other tasks during play. The current prototype uses the phone's foreground app for capture and recording; phone use during a real game is part of the next trial.
 
 By 9 December 2026, we had reviewed six questionnaire responses. Respondents requested easier sharing and review, and some gave the external-camera concept higher suitability ratings than a phone camera. None chose it as their preferred method under the displayed equipment and fee conditions. [Project background](docs/project-background.md) describes the findings, existing alternatives and follow-up questions.
-
-The project lead defined the workflow, compared alternatives, coordinated teammates and AI-assisted development, and reviewed demonstrations and player feedback. A teammate proposed the camera electronics and firmware. AI assistants produced substantial implementation and test code; KataGo, Moku and the other upstream components retain their authorship. [Contributions](docs/contributions.md) describes the decisions and responsibilities.
 
 The English source edition compiles and its selected tests pass. The [validation record](docs/validation.md) covers those checks and the earlier emulator demonstration. Physical-camera integration and a complete game on the target phone remain the next trials. The current screen has no pass control; an unchanged photograph cannot identify a pass.
 
