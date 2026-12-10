@@ -1,6 +1,6 @@
 # Project decisions and contributions
 
-I lead this student project and am responsible for identifying needs, defining the engineering workflow, designing the interaction, making technical decisions and checking improvements. I organise customer research, decide the initial scope and coordinate development with teammates. AI assistants help me write and check code and work more efficiently. My work includes translating player comments into interface requirements and comparing procurement options for a first camera prototype.
+I planned the path from successive board photographs to saved moves and per-position analysis so that players could return to a physical game afterwards. I chose what the first screen should let a player do, compared recording products and camera procurement routes, and reviewed the running app with teammates. AI helps me write and check code, run checks and prepare documentation.
 
 ## From player requests to a prototype
 
