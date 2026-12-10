@@ -1,6 +1,6 @@
 # Third-party components and distribution status
 
-Distribute each component under its applicable terms. The project lead coordinated requirements, AI-assisted implementation and review; upstream model and library authors retain their contributions and notices.
+Distribute each component under its applicable terms. The project lead is responsible for needs discovery, engineering decisions, interaction design and review. AI assists with writing and checking code. Upstream model and library authors retain their contributions and notices.
 
 | Component | Source and retained notice | Use |
 | --- | --- | --- |

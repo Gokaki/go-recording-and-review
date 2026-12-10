@@ -6,7 +6,7 @@ The project began with requests relayed by a teammate from a Go club: save recor
 
 ## My role
 
-I lead requirements, customer research and prototype coordination. I compared existing products, organised the questionnaire, narrowed the first app to automatic recording and per-move review, and turned player feedback into interface changes. I requested and reviewed a four-move demonstration with real KataGo feedback inside the app. Teammates contribute Go-playing experience and the camera electronics plan; AI assistants wrote substantial implementation and test code.
+I am responsible for identifying needs, defining the engineering workflow, designing the interaction and making technical decisions. I compared existing products, organised the questionnaire, narrowed the first app to automatic recording and per-move review, and turned player feedback into interface changes. I requested and reviewed a four-move demonstration with real KataGo feedback inside the app, then directed improvements. AI assistants help me write and check code and work more efficiently. Teammates contribute Go-playing experience and the camera electronics plan.
 
 The [project decisions and contributions](docs/contributions.md) explain how I approached setup effort, readable analysis, supplier choices and testing. The [questionnaire findings](docs/project-background.md) guide the next interviews and hardware trial.
 

@@ -13,13 +13,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 6234,
-      "sha256": "8f0949dd27db04bc84d97b7075ff86edb430cf8f497bbe91bb2e91c6644e6fb4"
+      "bytes": 6336,
+      "sha256": "7ec7de511f1d8eeff4e282c48b4da89ddd9ce3b69285389ece89fd7e493be73f"
     },
     {
       "path": "THIRD_PARTY.md",
-      "bytes": 2884,
-      "sha256": "73f89e4a414568fca0979cb01d71ed2fcaaa4f678e8e7f0f467eff1ec65b8c10"
+      "bytes": 2952,
+      "sha256": "06475a8b3ac6dde4ae0396bac3ab3e34b63cc49aaa5d17c0311f2edfd811650a"
     },
     {
       "path": "VALIDATION.json",
@@ -429,13 +429,13 @@
     },
     {
       "path": "docs/contributions.md",
-      "bytes": 6887,
-      "sha256": "2e1908f163060f450584fe62e0fc5bcaeadf7c0d6da7c4f82cddefd6f393078c"
+      "bytes": 7189,
+      "sha256": "5bc68c901d80b0eeaa863305c28d9542e52b9a0d95b3a473681e1887666bf3da"
     },
     {
       "path": "docs/hardware.md",
-      "bytes": 2824,
-      "sha256": "bbfa5593b77d5703b88c4ada0963883d195487903db74d45daa2dd864b4fdf31"
+      "bytes": 2836,
+      "sha256": "54aac0c889135e9c142f3f0fa301f587d30b7671dbbef4bc562763b0200f2ed7"
     },
     {
       "path": "docs/input-checks.md",
@@ -444,8 +444,8 @@
     },
     {
       "path": "docs/project-background.md",
-      "bytes": 3725,
-      "sha256": "914417471917244cab2d33912a64cbe8dcc547d6358455121ad7c2a41379c6db"
+      "bytes": 3860,
+      "sha256": "31ef9602b252e11a774ca451e6179df50c8ec989a9952a543d0034cd0bb0b062"
     },
     {
       "path": "docs/source-edition.md",
@@ -464,8 +464,8 @@
     },
     {
       "path": "examples/recording-logic/README.md",
-      "bytes": 2188,
-      "sha256": "1a9928cb906aa78b9263bd63f8d6a122502a6a32c2d86e38107cca500c5f0b8c"
+      "bytes": 2269,
+      "sha256": "eb338751b009fc94b6528756bcc32425482910bb67f867759ee3507b9e78c8ca"
     },
     {
       "path": "examples/recording-logic/SOURCE_FILES.json",
@@ -685,5 +685,5 @@
   "updated_utc": "2026-12-10T08:04:28.130117+00:00",
   "usage_changes": "Offline prerequisite and JPEG checks, build preflight, bounded history search threads and revised English guidance.",
   "repository_review": "Project background and contribution facts, executable setup instructions, gateway configuration diagnostics and English paragraph review.",
-  "last_reviewed_utc": "2026-12-10T08:31:47.683281+00:00"
+  "last_reviewed_utc": "2026-12-10T08:48:41.933900+00:00"
 }
