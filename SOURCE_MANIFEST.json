@@ -429,8 +429,8 @@
     },
     {
       "path": "docs/contributions.md",
-      "bytes": 7189,
-      "sha256": "5bc68c901d80b0eeaa863305c28d9542e52b9a0d95b3a473681e1887666bf3da"
+      "bytes": 7126,
+      "sha256": "8100fd204428c785d01063556317ff6ad20fc1a74bacb4604a75620dcd219779"
     },
     {
       "path": "docs/hardware.md",
@@ -685,5 +685,5 @@
   "updated_utc": "2026-12-10T08:04:28.130117+00:00",
   "usage_changes": "Offline prerequisite and JPEG checks, build preflight, bounded history search threads and revised English guidance.",
   "repository_review": "Project background and contribution facts, executable setup instructions, gateway configuration diagnostics and English paragraph review.",
-  "last_reviewed_utc": "2026-12-10T08:48:41.933900+00:00"
+  "last_reviewed_utc": "2026-12-10T08:51:30.849457+00:00"
 }
