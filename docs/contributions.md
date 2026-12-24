@@ -31,9 +31,9 @@ A player reported that the colours were faint, candidate labels were small and t
 | Read the win-rate history | Completed results have visible points; the selected move has a ring and exact value. Missing results remain gaps, and long graphs scroll within the chart. | [Theme and chart geometry](../app/src/main/assets/ui/themes.mjs), [theme tests](../tests/themes.test.mjs) |
 | Choose a comfortable appearance | Wood, blue, plum and ivory themes change the board, page, candidate and chart colours together. Letters, move numbers and selection outlines accompany colour. | [Styles](../app/src/main/assets/ui/minimal.css), [theme persistence tests](../tests/themes.test.mjs) |
 
-<img src="assets/saved-game.png" width="280" alt="Saved four-move game with larger A/B/C labels and individual win-rate points"> <img src="assets/app-preview.png" width="280" alt="The same saved game showing a numbered candidate variation">
+<img src="assets/saved-game.png" width="280" alt="Game after move 14"> <img src="assets/app-preview.png" width="280" alt="KataGo variation starting at Q3">
 
-The screens are retained emulator captures from the demonstrated app. They show the implemented recording and variation views. The original app supports Chinese, Japanese and English; this repository supplies the English source edition. These presentation changes still need feedback from people using the camera and phone through an actual game.
+Android emulator, build 40. After move 14, select Q3 to see how the corner might develop. The numbered stones show the suggested sequence.
 
 ## Checking the connected workflow
 
@@ -88,9 +88,9 @@ The existing app requires foreground recording and uses a computer for recogniti
 | 勝率の推移を読む | 完了した結果に見える点を付け、選択中の手を輪で囲んで正確な値を示します。未取得の結果は空白となり、長いグラフは領域内でスクロールします。 | [テーマとグラフの配置](../app/src/main/assets/ui/themes.mjs)、[テーマのテスト](../tests/themes.test.mjs) |
 | 見やすい外観を選ぶ | 木目、青、梅色、アイボリーで、碁盤、ページ、候補、グラフの色をまとめて変更します。色に加え、文字、手番号、選択の輪郭も使います。 | [スタイル](../app/src/main/assets/ui/minimal.css)、[テーマ保存のテスト](../tests/themes.test.mjs) |
 
-<img src="assets/saved-game.png" width="280" alt="大きなA/B/C表示と各手の勝率点がある四手の保存対局"> <img src="assets/app-preview.png" width="280" alt="同じ保存対局で候補手の番号付き変化図を表示">
+<img src="assets/saved-game.png" width="280" alt="Game after move 14"> <img src="assets/app-preview.png" width="280" alt="KataGo variation starting at Q3">
 
-デモアプリのエミュレーター画面を保存したもので、記録と変化図の実装を示しています。元のアプリは中国語、日本語、英語に対応し、このリポジトリは英語ソース版です。カメラとスマートフォンを実際の一局で使う人から、表示変更への意見を受ける必要があります。
+Android エミュレーターで開いたビルド40の画面。実戦の14手目で候補手のQ3を選ぶと、右下の隅で予想される手順が数字で表示される。
 
 ### つながった処理を確認する
 
@@ -145,9 +145,9 @@ App再现并改进熟悉的记谱与复盘功能，便携相机方案用于调�
 | 阅读胜率历史 | 已完成结果显示点；所选一手有圆环与精确数值。缺少结果处留空，长图在图内滚动。 | [主题与图表几何](../app/src/main/assets/ui/themes.mjs)、[主题测试](../tests/themes.test.mjs) |
 | 选择舒适外观 | 木色、蓝色、梅色、象牙色同时改变棋盘、页面、候选和图表颜色；颜色之外也用字母、手数和选择轮廓。 | [样式](../app/src/main/assets/ui/minimal.css)、[主题持久化测试](../tests/themes.test.mjs) |
 
-<img src="assets/saved-game.png" width="280" alt="四手保存棋谱，放大的A/B/C标记与逐手胜率点"> <img src="assets/app-preview.png" width="280" alt="同一棋谱显示候选手的编号变化图">
+<img src="assets/saved-game.png" width="280" alt="Game after move 14"> <img src="assets/app-preview.png" width="280" alt="KataGo variation starting at Q3">
 
-画面来自演示App保留的模拟器截图，展示已实现的记谱和变化图。原App支持中文、日文与英文，本仓库提供英文源码版。这些显示改动仍需实际使用相机、手机完成对局的人反馈。
+安卓模拟器中的构建 40。实战第 14 手后，点选候选手 Q3，右下角的数字就会标出建议的落子顺序。
 
 ### 检查连通的流程
 
