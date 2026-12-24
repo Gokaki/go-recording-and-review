@@ -18,8 +18,8 @@
     },
     {
       "path": "assets/app-preview.png",
-      "sha256": "34e459dd5ebc73b5f268cfe1d0e9bcb43f49cce589b56e482e35c6abb85910fa",
-      "bytes": 305212
+      "sha256": "fe993f2a4176ad4c1e99f92539d675fa2c5a25c9db5bda2c756821d8e2b5d79c",
+      "bytes": 319712
     }
   ],
   "scope": "Selected unchanged project files and an English-language screenshot; not the complete application"

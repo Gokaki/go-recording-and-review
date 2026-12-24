@@ -20,9 +20,9 @@ The inputs are constructed board states. The tests cover repeated images, occlus
 
 ## Application preview
 
-<img src="assets/app-preview.png" width="420" alt="Android emulator showing four recorded moves and a numbered KataGo continuation">
+<img src="assets/app-preview.png" width="280" alt="KataGo variation starting at Q3">
 
-This retained Android API 35 screen shows four played moves and a proposed engine continuation. The demonstrated app received controlled JPEGs, recognised the board on a computer, stored moves on the phone and requested real KataGo b18 analysis. The example above runs the recording logic with supplied states.
+Android emulator, build 40. After move 14, select Q3 to see how the corner might develop. The numbered stones show the suggested sequence.
 
 ## Source files
 
@@ -54,9 +54,9 @@ node --test tests/minimal_recorder.test.mjs
 
 ### アプリの画面
 
-<img src="assets/app-preview.png" width="420" alt="四手の記録とKataGoの番号付き変化図を示すAndroidエミュレーター">
+<img src="assets/app-preview.png" width="280" alt="KataGo variation starting at Q3">
 
-保存済みのAndroid API 35画面は、実際に打った四手とエンジンが提案した続きを示しています。デモのアプリは、用意したJPEGを受け取り、パソコンで盤面を認識し、スマートフォンに着手を保存して、実際のKataGo b18へ解析を求めました。上の例は、同梱の盤面状態で記録のロジックを実行します。
+Android エミュレーターで開いたビルド40の画面。実戦の14手目で候補手のQ3を選ぶと、右下の隅で予想される手順が数字で表示される。
 
 ### ソース
 
@@ -88,9 +88,9 @@ node --test tests/minimal_recorder.test.mjs
 
 ### App预览
 
-<img src="assets/app-preview.png" width="420" alt="Android模拟器显示四手记录与KataGo编号后续">
+<img src="assets/app-preview.png" width="280" alt="KataGo variation starting at Q3">
 
-保留的Android API 35画面展示四手实战落子与引擎建议后续。演示App接收预先准备的JPEG，在电脑识别棋盘，在手机保存落子记录，并请求真实KataGo b18分析。上述示例只用附带状态运行记谱逻辑。
+安卓模拟器中的构建 40。实战第 14 手后，点选候选手 Q3，右下角的数字就会标出建议的落子顺序。
 
 ### 源文件
 
