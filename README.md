@@ -1,5 +1,7 @@
 # Go recording and review
 
+**Build 116** · [Download ZIP / 一括ダウンロード / 下载源码](GoRecord-116-EN-JA.zip?raw=true) · [Recognition code / 盤面認識 / 识别源码](review116/) · [Recognition and replay](review116/REVIEW.md) · [盤面認識と手順の復元](review116/REVIEW.ja.md) · [Field notes / 実戦記録 / 实拍记录](review116/CURRENT_CHALLENGES.md)
+
 [English](#english) | [日本語](#japanese) | [中文](#chinese)
 
 <a id="english"></a>
